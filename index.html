@@ -1,1 +1,668 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOPEBRIDGEWORLD | Connecting People</title>
+
+<style>
+:root {
+ --navy:#071a35;
+ --gold:#d9ad45;
+ --light:#f4f6fa;
+ --white:#ffffff;
+ --dark:#14243b;
+}
+
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body {
+ font-family:Arial,sans-serif;
+ background:var(--light);
+ color:var(--dark);
+}
+
+header {
+ background:var(--navy);
+ color:white;
+ padding:18px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+
+.logo {
+ color:var(--gold);
+ font-size:23px;
+ font-weight:bold;
+}
+
+nav {
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+nav a {
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+}
+
+nav a:hover {
+ color:var(--gold);
+}
+
+.hero {
+ background:linear-gradient(135deg,#071a35,#102e55);
+ color:white;
+ text-align:center;
+ padding:55px 18px;
+}
+
+.hero h1 {
+ font-size:35px;
+ margin-bottom:15px;
+ color:var(--gold);
+}
+
+.hero p {
+ max-width:650px;
+ margin:0 auto 20px;
+ line-height:1.7;
+}
+
+.btn {
+ display:inline-block;
+ background:var(--gold);
+ color:var(--navy);
+ padding:12px 22px;
+ border:0;
+ border-radius:5px;
+ font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+}
+
+.network {
+ position:relative;
+ max-width:650px;
+ margin:25px auto;
+}
+
+.network svg {
+ width:100%;
+ height:auto;
+}
+
+.network line {
+ stroke:var(--gold);
+ stroke-width:1.5;
+ opacity:.8;
+}
+
+.network circle {
+ fill:var(--gold);
+}
+
+.network text {
+ fill:white;
+ font-weight:bold;
+ font-size:15px;
+}
+
+section {
+ padding:45px 6%;
+}
+
+.section-title {
+ text-align:center;
+ color:var(--navy);
+ margin-bottom:25px;
+ font-size:27px;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+
+.card {
+ background:white;
+ padding:23px;
+ border-radius:10px;
+ box-shadow:0 3px 12px #00000010;
+}
+
+.card h3 {
+ color:var(--navy);
+ margin-bottom:12px;
+}
+
+.card p {
+ line-height:1.6;
+ font-size:14px;
+}
+
+.card a {
+ display:inline-block;
+ margin-top:15px;
+ color:#9b741f;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+.dark-section {
+ background:var(--navy);
+ color:white;
+}
+
+.dark-section .section-title {
+ color:var(--gold);
+}
+
+form {
+ max-width:450px;
+ margin:auto;
+ background:white;
+ padding:25px;
+ border-radius:10px;
+}
+
+input,textarea,select {
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border:1px solid #ddd;
+ border-radius:5px;
+ font-size:15px;
+}
+
+button {
+ font-size:15px;
+}
+
+.form-button {
+ width:100%;
+ padding:13px;
+ background:var(--navy);
+ color:white;
+ border:0;
+ border-radius:5px;
+ cursor:pointer;
+ margin-top:10px;
+}
+
+/* CHATBOT */
+
+.chat-section {
+ background:#e9edf4;
+}
+
+.chatbox {
+ max-width:550px;
+ margin:auto;
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 4px 18px #00000015;
+}
+
+.chat-header {
+ background:var(--navy);
+ color:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.chat-header strong {
+ color:var(--gold);
+}
+
+.chat-status {
+ font-size:12px;
+ color:#9de6a9;
+}
+
+.chat-messages {
+ height:300px;
+ overflow-y:auto;
+ padding:15px;
+ background:#f7f8fb;
+}
+
+.message {
+ padding:11px 13px;
+ margin:9px 0;
+ border-radius:10px;
+ max-width:85%;
+ font-size:14px;
+ line-height:1.5;
+}
+
+.bot-message {
+ background:#e5eaf3;
+ color:var(--navy);
+}
+
+.user-message {
+ background:var(--navy);
+ color:white;
+ margin-left:auto;
+}
+
+.chat-input {
+ display:flex;
+ gap:7px;
+ padding:12px;
+}
+
+.chat-input input {
+ margin:0;
+ flex:1;
+ min-width:0;
+}
+
+.chat-input button {
+ background:var(--gold);
+ border:0;
+ padding:0 17px;
+ border-radius:5px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+footer {
+ background:#041126;
+ color:white;
+ text-align:center;
+ padding:28px 15px;
+ line-height:2;
+}
+
+footer span {
+ color:var(--gold);
+}
+
+@media(max-width:600px) {
+ header {
+  justify-content:center;
+ }
+ nav {
+  justify-content:center;
+ }
+ .hero h1 {
+  font-size:27px;
+ }
+ section {
+  padding:35px 5%;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">HOPEBRIDGEWORLD</div>
+
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#jobs">Jobs</a>
+  <a href="#market">Market</a>
+  <a href="#skills">Skills</a>
+  <a href="#business">Business</a>
+  <a href="#community">Community</a>
+  <a href="#assistant">AI Assistant</a>
+  <a href="#account">Join</a>
+ </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+ <h1>Connecting People. Creating Opportunities.</h1>
+
+ <p>
+ HOPEBRIDGEWORLD brings people together from every country.
+ Discover jobs, grow businesses, learn new skills,
+ buy and sell, and create opportunities worldwide.
+ </p>
+
+ <!-- WORLD CONNECTION DESIGN -->
+
+ <div class="network">
+
+ <svg viewBox="0 0 600 250"
+  xmlns="http://www.w3.org/2000/svg">
+
+  <line x1="300" y1="120" x2="75" y2="35"/>
+  <line x1="300" y1="120" x2="175" y2="20"/>
+  <line x1="300" y1="120" x2="425" y2="20"/>
+  <line x1="300" y1="120" x2="525" y2="45"/>
+  <line x1="300" y1="120" x2="70" y2="205"/>
+  <line x1="300" y1="120" x2="180" y2="225"/>
+  <line x1="300" y1="120" x2="420" y2="225"/>
+  <line x1="300" y1="120" x2="530" y2="195"/>
+
+  <circle cx="75" cy="35" r="5"/>
+  <circle cx="175" cy="20" r="5"/>
+  <circle cx="425" cy="20" r="5"/>
+  <circle cx="525" cy="45" r="5"/>
+  <circle cx="70" cy="205" r="5"/>
+  <circle cx="180" cy="225" r="5"/>
+  <circle cx="420" cy="225" r="5"/>
+  <circle cx="530" cy="195" r="5"/>
+
+  <circle cx="300" cy="120" r="68"
+   fill="#071a35" stroke="#d9ad45" stroke-width="3"/>
+
+  <text x="300" y="115"
+   text-anchor="middle" font-size="13">
+   HOPEBRIDGE
+  </text>
+
+  <text x="300" y="137"
+   text-anchor="middle" font-size="15">
+   WORLD
+  </text>
+
+ </svg>
+ </div>
+
+ <a href="#account" class="btn">Join HOPEBRIDGEWORLD</a>
+
+</div>
+
+<!-- FEATURES -->
+
+<section>
+ <h2 class="section-title">Explore HOPEBRIDGEWORLD</h2>
+
+ <div class="grid">
+
+  <div class="card" id="jobs">
+   <h3>Global Jobs</h3>
+   <p>Discover employment opportunities and connect with employers worldwide.</p>
+   <a href="#account">Explore Jobs →</a>
+  </div>
+
+  <div class="card" id="market">
+   <h3>Marketplace</h3>
+   <p>Buy and sell products, advertise services and connect with customers.</p>
+   <a href="#account">Visit Marketplace →</a>
+  </div>
+
+  <div class="card" id="skills">
+   <h3>Skills & Learning</h3>
+   <p>Develop useful skills, share knowledge and discover learning opportunities.</p>
+   <a href="#account">Explore Skills →</a>
+  </div>
+
+  <div class="card" id="business">
+   <h3>Business Opportunities</h3>
+   <p>Connect entrepreneurs, investors, businesses and potential customers.</p>
+   <a href="#account">Explore Business →</a>
+  </div>
+
+  <div class="card" id="community">
+   <h3>Community Support</h3>
+   <p>Meet people, exchange ideas, support one another and build connections.</p>
+   <a href="#account">Join Community →</a>
+  </div>
+
+  <div class="card">
+   <h3>Worldwide Connections</h3>
+   <p>Build meaningful connections with individuals and businesses across borders.</p>
+   <a href="#account">Connect Now →</a>
+  </div>
+
+ </div>
+</section>
+
+<!-- WHY HOPEBRIDGE -->
+
+<section class="dark-section">
+ <h2 class="section-title">A World of Opportunities</h2>
+
+ <div class="grid">
+  <div class="card">
+   <h3>For Individuals</h3>
+   <p>Free registration to explore opportunities and connect with others.</p>
+  </div>
+
+  <div class="card">
+   <h3>For Businesses</h3>
+   <p>Promote your business and reach potential customers worldwide.</p>
+  </div>
+
+  <div class="card">
+   <h3>For Communities</h3>
+   <p>Create connections that encourage growth and positive change.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ACCOUNT -->
+
+<section id="account">
+ <h2 class="section-title">Join HOPEBRIDGEWORLD</h2>
+
+ <form id="registerForm">
+
+  <h3 style="text-align:center;color:#071a35">
+   Create Your Account
+  </h3>
+
+  <input type="text" id="fullname"
+   placeholder="Full Name" required>
+
+  <input type="email" id="email"
+   placeholder="Email Address" required>
+
+  <select id="accountType" required>
+   <option value="">Choose Account Type</option>
+   <option>Individual</option>
+   <option>Business</option>
+   <option>Employer</option>
+  </select>
+
+  <input type="password" id="password"
+   placeholder="Create Password" required>
+
+  <button class="form-button" type="submit">
+   Register
+  </button>
+
+  <p id="registerMessage"
+   style="margin-top:12px;text-align:center"></p>
+
+ </form>
+</section>
+
+<!-- AI ASSISTANT -->
+
+<section class="chat-section" id="assistant">
+
+ <h2 class="section-title">HOPEBRIDGE AI Assistant</h2>
+
+ <p style="text-align:center;margin-bottom:22px">
+  Have a question? Our assistant is here to help.
+ </p>
+
+ <div class="chatbox">
+
+  <div class="chat-header">
+   <div>
+    <strong>HOPEBRIDGE Assistant</strong>
+    <div class="chat-status">● Online demo assistant</div>
+   </div>
+   <span>HB</span>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+
+   <div class="message bot-message">
+    Hello! Welcome to HOPEBRIDGEWORLD.
+    I am your HOPEBRIDGE Assistant.
+    How can I help you today?
+   </div>
+
+  </div>
+
+  <div class="chat-input">
+
+   <input type="text" id="chatInput"
+    placeholder="Type your message here...">
+
+   <button onclick="sendMessage()">
+    Send
+   </button>
+
+  </div>
+
+ </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+ <h2><span>HOPEBRIDGEWORLD</span></h2>
+
+ Connecting People. Creating Opportunities. Changing Lives.
+
+ <p>Built for Everyone Worldwide.</p>
+
+ <p>© 2026 HOPEBRIDGEWORLD. All rights reserved.</p>
+</footer>
+
+<script>
+
+// REGISTRATION DEMO
+
+document.getElementById("registerForm")
+.addEventListener("submit",function(e) {
+
+ e.preventDefault();
+
+ document.getElementById("registerMessage")
+ .innerText =
+ "Thank you for joining HOPEBRIDGEWORLD! Account registration will be activated when the secure account system is connected.";
+
+ this.reset();
+
+});
+
+
+// CHATBOT
+
+function sendMessage() {
+
+ const input = document.getElementById("chatInput");
+ const messages = document.getElementById("chatMessages");
+
+ const question = input.value.trim();
+
+ if(!question) return;
+
+ addMessage(question,"user-message");
+
+ input.value = "";
+
+ setTimeout(function() {
+
+  const reply = getBotReply(question);
+
+  addMessage(reply,"bot-message");
+
+ },500);
+
+}
+
+function addMessage(text,type) {
+
+ const messages = document.getElementById("chatMessages");
+
+ const message = document.createElement("div");
+
+ message.className = "message " + type;
+
+ message.textContent = text;
+
+ messages.appendChild(message);
+
+ messages.scrollTop = messages.scrollHeight;
+
+}
+
+function getBotReply(question) {
+
+ const q = question.toLowerCase();
+
+ if(q.includes("hello") || q.includes("hi") ||
+ q.includes("hey")) {
+  return "Hello! Welcome to HOPEBRIDGEWORLD. What would you like to know?";
+ }
+
+ if(q.includes("job") || q.includes("work")) {
+  return "HOPEBRIDGEWORLD is designed to connect job seekers with employers. Explore our Jobs section for opportunities.";
+ }
+
+ if(q.includes("market") || q.includes("sell") ||
+ q.includes("buy")) {
+  return "Our Marketplace is designed to help people buy and sell products and services worldwide.";
+ }
+
+ if(q.includes("business") || q.includes("advert")) {
+  return "Businesses will be able to promote their products and services through HOPEBRIDGEWORLD advertising opportunities.";
+ }
+
+ if(q.includes("skill") || q.includes("learn")) {
+  return "Our Skills and Learning section aims to help people develop useful skills and share knowledge.";
+ }
+
+ if(q.includes("register") || q.includes("account") ||
+ q.includes("join")) {
+  return "You can explore the Join section to see our registration options.";
+ }
+
+ if(q.includes("free") || q.includes("price") ||
+ q.includes("cost")) {
+  return "Individual registration is planned to be free. Business advertising will be a paid service.";
+ }
+
+ if(q.includes("help") || q.includes("support")) {
+  return "I am here to help! Please tell me what you need assistance with.";
+ }
+
+ if(q.includes("hopebridge")) {
+  return "HOPEBRIDGEWORLD is a worldwide platform designed to connect people and create opportunities.";
+ }
+
+ return "Thank you for contacting HOPEBRIDGEWORLD! I am still learning. Please ask me about jobs, marketplace, business, skills or registration.";
+}
+
+document.getElementById("chatInput")
+.addEventListener("keydown",function(e) {
+
+ if(e.key === "Enter") {
+  sendMessage();
+ }
+
+});
+
+</script>
+
+</body>
+</html>
