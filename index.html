@@ -6,225 +6,321 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HOPEBRIDGEWORLD | Connecting People</title>
+
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 body {
   font-family: Arial, sans-serif;
   background: #07152e;
   color: white;
 }
+
 header {
-  padding: 22px 7%;
+  background: #091b38;
+  padding: 20px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(212,175,55,.3);
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 1px solid #c9a646;
 }
+
 .logo {
-  color: #e8c65a;
+  color: #e5c15b;
   font-size: 23px;
   font-weight: bold;
   letter-spacing: 1px;
 }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
 nav a {
   color: white;
   text-decoration: none;
-  margin-left: 18px;
   font-size: 14px;
 }
-.hero {
-  min-height: 580px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 60px 20px;
-  background:
-    radial-gradient(ellipse at center, #19365c 0%, #07152e 70%);
-  position: relative;
-  overflow: hidden;
+
+nav a:hover {
+  color: #e5c15b;
 }
-.globe {
-  width: 270px;
-  height: 270px;
-  border: 2px solid #d9b64c;
-  border-radius: 50%;
-  position: relative;
-  margin-bottom: 30px;
-  background:
-    radial-gradient(circle at 35% 35%, #294b70, #07152e 70%);
-  box-shadow: 0 0 35px rgba(218,183,76,.25);
-}
-.globe:before, .globe:after {
-  content: "";
-  position: absolute;
-  border: 1px solid #d9b64c;
-  border-radius: 50%;
-}
-.globe:before {
-  inset: 0 55px;
-}
-.globe:after {
-  inset: 65px 0;
-}
-.orbit {
-  position: absolute;
-  width: 370px;
-  height: 160px;
-  border: 2px solid #e8c65a;
-  border-radius: 50%;
-  top: 55px;
-  left: -52px;
-  transform: rotate(-25deg);
-  opacity: .8;
-}
-h1 {
-  font-size: clamp(30px, 6vw, 55px);
-  color: #e8c65a;
-  margin-bottom: 18px;
-  letter-spacing: 2px;
-}
-.tagline {
-  font-size: 17px;
-  line-height: 1.7;
-  max-width: 650px;
-  color: #e0e6f0;
-  margin-bottom: 28px;
-}
+
 .join {
-  display: inline-block;
-  background: #d9b64c;
-  color: #07152e;
-  padding: 15px 35px;
+  background: #d8b34e;
+  color: #07152e !important;
+  padding: 11px 17px;
   border-radius: 5px;
-  text-decoration: none;
   font-weight: bold;
 }
-section {
+
+.hero {
+  text-align: center;
+  padding: 90px 7% 75px;
+  background:
+    radial-gradient(ellipse at center, #18345a 0%, #07152e 72%);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 55px);
+  color: #e8c45e;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: auto;
+  line-height: 1.8;
+  color: #e0e7f2;
+  font-size: 17px;
+}
+
+.hero button {
+  margin-top: 30px;
+  padding: 15px 28px;
+  background: #d8b34e;
+  color: #07152e;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.section {
   padding: 65px 7%;
   text-align: center;
 }
-section h2 {
-  color: #e8c65a;
-  margin-bottom: 18px;
+
+.section h2 {
+  color: #e8c45e;
+  font-size: 30px;
+  margin-bottom: 15px;
 }
+
 .intro {
-  color: #c6d0df;
-  line-height: 1.8;
-  max-width: 700px;
-  margin: auto;
+  color: #c5cede;
+  line-height: 1.7;
+  margin-bottom: 35px;
 }
-.features {
+
+.cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 20px;
-  margin-top: 35px;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
 }
-.feature {
-  border: 1px solid rgba(217,182,76,.4);
-  background: #102442;
-  padding: 28px 18px;
+
+.card {
+  background: #102747;
+  border: 1px solid #b99b48;
+  padding: 30px 22px;
   border-radius: 10px;
+  text-align: left;
+  transition: 0.3s;
 }
-.feature h3 {
-  color: #e8c65a;
-  margin-bottom: 12px;
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #f0ce66;
 }
-.feature p {
-  color: #c6d0df;
-  line-height: 1.6;
+
+.card h3 {
+  color: #e8c45e;
+  margin-bottom: 14px;
+}
+
+.card p {
+  color: #d0d9e8;
+  line-height: 1.7;
   font-size: 14px;
 }
-footer {
-  border-top: 1px solid rgba(217,182,76,.3);
+
+.card a {
+  display: inline-block;
+  margin-top: 18px;
+  color: #e8c45e;
+  text-decoration: none;
+}
+
+.community {
+  background: #102747;
+  padding: 65px 7%;
   text-align: center;
-  padding: 25px;
-  color: #aebbd0;
+}
+
+.community p {
+  max-width: 700px;
+  margin: 18px auto;
+  line-height: 1.8;
+  color: #d0d9e8;
+}
+
+footer {
+  background: #050f20;
+  border-top: 1px solid #b99b48;
+  padding: 30px 7%;
+  text-align: center;
+  color: #bdc8d8;
+  line-height: 2;
   font-size: 13px;
 }
-@media(max-width:650px) {
+
+footer strong {
+  color: #e8c45e;
+}
+
+@media(max-width: 600px) {
   header {
-    flex-direction: column;
-    gap: 17px;
+    justify-content: center;
   }
+
   nav {
-    text-align: center;
-    line-height: 2.2;
+    justify-content: center;
   }
-  nav a {
-    margin: 5px;
+
+  .hero {
+    padding-top: 65px;
   }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">HOPEBRIDGEWORLD</div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#jobs">Jobs</a>
     <a href="#marketplace">Marketplace</a>
     <a href="#skills">Skills</a>
+    <a href="#business">Business</a>
     <a href="#community">Community</a>
+    <a href="#join" class="join">Join Us</a>
   </nav>
 </header>
 
-<main>
 <section class="hero" id="home">
-  <div class="globe">
-    <div class="orbit"></div>
-  </div>
-  <h1>HOPEBRIDGEWORLD</h1>
-  <p class="tagline">
-    Connecting People. Creating Opportunities. Changing Lives.
-    <br>
-    One World. Endless Possibilities.
+  <h1>Welcome to HOPEBRIDGEWORLD</h1>
+
+  <p>
+    Connecting People. Creating Opportunities.
+    Changing Lives.
+
+    A worldwide platform bringing people together
+    through opportunities, knowledge, business and
+    community support.
   </p>
-  <a class="join" href="mailto:hello@hopebridgeworld.com?subject=Join%20HOPEBRIDGEWORLD">JOIN HOPEBRIDGE</a>
+
+  <button onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">
+    Join HOPEBRIDGEWORLD
+  </button>
 </section>
 
-<section>
-  <h2>A World Connected Through Opportunity</h2>
+<section class="section">
+  <h2>Explore Opportunities</h2>
+
   <p class="intro">
-    HOPEBRIDGEWORLD is building a worldwide community where people
-    connect, discover opportunities, develop skills, grow businesses
-    and support one another.
+    One world. Many opportunities. One connected community.
   </p>
-  <div class="features">
-    <div class="feature" id="jobs">
-      <h3>Jobs</h3>
-      <p>Discover opportunities and connect with employers worldwide.</p>
+
+  <div class="cards">
+
+    <div class="card" id="jobs">
+      <h3>Worldwide Jobs</h3>
+      <p>
+        Discover employment opportunities and connect
+        with employers around the world.
+      </p>
+      <a href="#join">Explore Jobs →</a>
     </div>
-    <div class="feature" id="marketplace">
+
+    <div class="card" id="marketplace">
       <h3>Marketplace</h3>
-      <p>Connect buyers and sellers and discover products and services.</p>
+      <p>
+        A place for people and businesses to showcase,
+        buy and sell products and services.
+      </p>
+      <a href="#join">Explore Marketplace →</a>
     </div>
-    <div class="feature" id="skills">
+
+    <div class="card" id="skills">
       <h3>Skills & Learning</h3>
-      <p>Learn new skills, share knowledge and develop your potential.</p>
+      <p>
+        Learn new skills, develop your talents and
+        discover opportunities for personal growth.
+      </p>
+      <a href="#join">Start Learning →</a>
     </div>
-    <div class="feature" id="community">
-      <h3>Community</h3>
-      <p>Meet people, build connections and support one another.</p>
-    </div>
-    <div class="feature" id="opportunities">
+
+    <div class="card" id="business">
       <h3>Business Opportunities</h3>
-      <p>Discover business ideas, partnerships and ways to grow.</p>
+      <p>
+        Connect entrepreneurs, investors and businesses
+        to discover opportunities for growth.
+      </p>
+      <a href="#join">Explore Business →</a>
     </div>
+
+    <div class="card" id="community">
+      <h3>Community Support</h3>
+      <p>
+        Build meaningful connections, share knowledge
+        and support people across the world.
+      </p>
+      <a href="#join">Join Community →</a>
+    </div>
+
   </div>
 </section>
-</main>
+
+<section class="community">
+  <h2>A World Without Boundaries</h2>
+
+  <p>
+    HOPEBRIDGEWORLD is built on the belief that
+    everyone deserves access to opportunities.
+    Together, we can connect nations, empower people
+    and create a better future.
+  </p>
+</section>
+
+<section class="section" id="join">
+  <h2>Your Journey Starts Here</h2>
+
+  <p class="intro">
+    Be part of a worldwide community of people
+    creating opportunities and changing lives.
+  </p>
+
+  <p>
+    Individual registration will be free.
+    Business advertising opportunities will be available.
+  </p>
+
+  <button onclick="alert('Registration will be available when account services are launched.')"
+    style="margin-top:25px;padding:15px 28px;background:#d8b34e;color:#07152e;border:0;border-radius:5px;font-weight:bold;">
+    Get Started
+  </button>
+</section>
 
 <footer>
-  © 2026 HOPEBRIDGEWORLD. All Rights Reserved.
-  <br><br>
-  Connecting People. Creating Opportunities. Changing Lives.
+  <strong>HOPEBRIDGEWORLD</strong>
+
+  <p>Connecting People. Creating Opportunities. Changing Lives.</p>
+
+  <p>© 2026 HOPEBRIDGEWORLD. All Rights Reserved.</p>
 </footer>
 
 </body>
