@@ -238,4 +238,158 @@ footer span {
 </footer>
 
 </body>
+<style>
+.hbw-global {
+  background: radial-gradient(ellipse at center, #102e59 0%, #06152f 65%, #020a1b 100%);
+  padding: 55px 12px;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 16px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.hbw-global h2 {
+  color: #f4c75e;
+  font-size: clamp(24px, 5vw, 38px);
+  margin: 0 0 12px;
+}
+.hbw-global p {
+  color: #d9e5f6;
+  margin-bottom: 25px;
+}
+.hbw-network {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+}
+.hbw-network svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.hbw-land {
+  fill: #173d68;
+  stroke: #4779a7;
+  stroke-width: 1.5;
+}
+.hbw-link {
+  fill: none;
+  stroke: #ffca55;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px #ffb928);
+}
+.hbw-node {
+  fill: #ffda78;
+  filter: drop-shadow(0 0 6px #ffc342);
+}
+.hbw-center {
+  fill: #07172f;
+  stroke: #ffd36a;
+  stroke-width: 3;
+}
+.hbw-center-text {
+  fill: #ffffff;
+  font-size: 23px;
+  font-weight: bold;
+  text-anchor: middle;
+}
+.hbw-center-gold {
+  fill: #ffc64f;
+}
+.hbw-global .tagline {
+  color: #f5d58c;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 20px;
+}
+@media(max-width:500px) {
+  .hbw-global { padding: 35px 5px; }
+  .hbw-center-text { font-size: 21px; }
+}
+</style>
+
+<section class="hbw-global">
+  <h2>One World. One Connection.</h2>
+  <p>Connecting people and opportunities across nations.</p>
+
+  <div class="hbw-network">
+    <svg viewBox="0 0 900 440"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <radialGradient id="hbw-light">
+          <stop offset="0%" stop-color="#164b82"/>
+          <stop offset="100%" stop-color="#06152f"/>
+        </radialGradient>
+      </defs>
+
+      <rect width="900" height="440"
+            rx="20" fill="url(#hbw-light)"/>
+
+      <!-- Continents -->
+      <g class="hbw-land">
+        <path d="M65 105 L105 65 160 55 205 75 240 105
+        220 140 180 155 155 190 125 185 100 155 65 145 Z"/>
+
+        <path d="M190 210 L230 205 260 245 250 295
+        225 355 205 390 185 335 175 275 Z"/>
+
+        <path d="M390 105 L425 75 470 65 500 85
+        480 120 445 130 425 155 395 140 Z"/>
+
+        <path d="M425 165 L470 155 510 190 500 245
+        475 310 440 300 415 245 405 200 Z"/>
+
+        <path d="M510 95 L570 65 650 75 700 105
+        750 95 805 130 780 170 720 165
+        680 190 625 165 575 185 530 145 Z"/>
+
+        <path d="M705 245 L750 225 800 250
+        825 285 800 320 750 305 715 280 Z"/>
+      </g>
+
+      <!-- Worldwide golden connections -->
+      <g class="hbw-link">
+        <path d="M120 130 Q300 5 450 170"/>
+        <path d="M450 170 Q600 20 760 125"/>
+        <path d="M120 130 Q260 260 450 170"/>
+        <path d="M450 170 Q620 280 760 125"/>
+        <path d="M220 280 Q330 160 450 170"/>
+        <path d="M450 170 Q610 330 760 280"/>
+        <path d="M220 280 Q450 390 760 280"/>
+        <path d="M120 130 Q430 400 760 280"/>
+      </g>
+
+      <!-- Connection points -->
+      <g class="hbw-node">
+        <circle cx="120" cy="130" r="7"/>
+        <circle cx="220" cy="280" r="7"/>
+        <circle cx="450" cy="170" r="8"/>
+        <circle cx="510" cy="105" r="7"/>
+        <circle cx="620" cy="250" r="7"/>
+        <circle cx="760" cy="125" r="7"/>
+        <circle cx="760" cy="280" r="7"/>
+      </g>
+
+      <!-- Central HOPEBRIDGEWORLD identity -->
+      <ellipse cx="450" cy="205" rx="190" ry="53"
+               class="hbw-center"/>
+
+      <text x="450" y="212" class="hbw-center-text">
+        HOPEBRIDGE<tspan class="hbw-center-gold">WORLD</tspan>
+      </text>
+
+      <circle cx="450" cy="205" r="64"
+              fill="none" stroke="#ffc64f"
+              stroke-width="1" opacity=".6"/>
+
+    </svg>
+  </div>
+
+  <div class="tagline">
+    Connecting People. Creating Opportunities. Changing Lives.
+  </div>
+</section>
+  
 </html>
