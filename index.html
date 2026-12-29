@@ -4,258 +4,418 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HOPEBRIDGEWORLD | Connecting People</title>
+<title>HOPEBRIDGEWORLD | Jobs</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#07172e;color:white;line-height:1.6}
-header{background:#061126;padding:18px 5%;border-bottom:2px solid #d6ae48}
-.brand{font-size:23px;font-weight:bold;color:#e4bd55}
-nav{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-nav button,.btn{background:#d6ae48;color:#07172e;border:0;padding:10px 14px;border-radius:5px;font-weight:bold;cursor:pointer}
-nav button:hover,.btn:hover{background:white}
-main{padding:30px 5%;max-width:1100px;margin:auto}
-section.page{display:none}
-section.page.active{display:block}
-.hero{text-align:center;padding:45px 12px}
-h1{font-size:35px;color:#e4bd55;line-height:1.2;margin-bottom:15px}
-h2{color:#e4bd55;margin-bottom:15px}
-h3{color:#e4bd55}
-p{margin:10px 0}
-.gold{color:#e4bd55}
-.network{max-width:650px;width:100%;margin:25px auto}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
-.card{background:#102744;border:1px solid #b48d36;border-radius:10px;padding:20px}
-.card h3{margin-bottom:8px}
-.card button{margin-top:12px}
-input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:5px;border:1px solid #c6a34c;background:#fff;color:#111}
-form{max-width:550px;margin-top:20px}
-footer{text-align:center;background:#061126;padding:25px;border-top:2px solid #d6ae48;margin-top:40px}
-.small{font-size:13px;color:#c5cbd5}
-.listing{background:#102744;padding:15px;border-radius:7px;margin:12px 0}
+:root {
+  --navy:#071a35;
+  --gold:#d9ad45;
+  --light:#f4f6fa;
+  --white:#ffffff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:#17243a;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:20px 15px;
+  text-align:center;
+}
+.logo{
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.tagline{font-size:12px;margin-top:7px}
+nav{
+  background:#10294c;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px;
+  padding:10px;
+}
+nav button{
+  border:0;
+  background:transparent;
+  color:white;
+  padding:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+nav button:hover,nav button.active{color:var(--gold)}
+.hero{
+  background:linear-gradient(120deg,#071a35,#183d65);
+  color:white;
+  text-align:center;
+  padding:40px 15px;
+}
+.hero h1{color:var(--gold);margin-bottom:10px}
+.container{
+  max-width:950px;
+  margin:auto;
+  padding:20px 14px;
+}
+.panel{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:18px;
+  box-shadow:0 2px 12px #0000000d;
+}
+h2{color:var(--navy)}
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  margin:7px 0 14px;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+  font-size:15px;
+}
+textarea{min-height:100px}
+.primary{
+  background:var(--navy);
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:12px 18px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.primary:hover{background:#173c69}
+.gold{color:var(--gold)}
+.job{
+  border:1px solid #e0e4eb;
+  padding:16px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.job h3{color:var(--navy);margin:0 0 8px}
+.job small{color:#65738a}
+.job p{line-height:1.5}
+.tag{
+  display:inline-block;
+  background:#fff4d8;
+  color:#76500c;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  margin:5px 0;
+}
+.hidden{display:none}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px 12px;
+  margin-top:30px;
+  font-size:13px;
+}
+.message{padding:10px;color:#176b39}
+@media(max-width:500px){
+  .logo{font-size:21px}
+  nav button{font-size:12px;padding:8px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="brand">HOPEBRIDGEWORLD 🌍</div>
-<nav>
-<button onclick="showPage('home')">Home</button>
-<button onclick="showPage('jobs')">Jobs</button>
-<button onclick="showPage('market')">Marketplace</button>
-<button onclick="showPage('skills')">Skills</button>
-<button onclick="showPage('business')">Business</button>
-<button onclick="showPage('community')">Community</button>
-<button onclick="showPage('about')">About</button>
-<button onclick="showPage('contact')">Contact</button>
-</nav>
+  <div class="logo">HOPEBRIDGEWORLD</div>
+  <div class="tagline">
+    Connecting People. Creating Opportunities. Changing Lives.
+  </div>
 </header>
 
-<main>
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button class="active" onclick="showPage('jobs')">Jobs</button>
+  <button onclick="showPage('market')">Marketplace</button>
+  <button onclick="showPage('skills')">Skills</button>
+  <button onclick="showPage('business')">Business</button>
+  <button onclick="showPage('community')">Community</button>
+</nav>
 
-<section id="home" class="page active">
-<div class="hero">
-<h1>Connecting People.<br>Creating Opportunities.<br>Changing Lives.</h1>
-<p>One World. Endless Possibilities.</p>
+<main class="container">
 
-<svg class="network" viewBox="0 0 600 300">
-<g stroke="#d6ae48" stroke-width="2" fill="none">
-<path d="M300 145 L100 45 L35 130 L130 245 L300 145 L480 40 L565 135 L470 250 L300 145"/>
-<path d="M100 45 L480 40 M35 130 L565 135 M130 245 L470 250"/>
-<path d="M100 45 L130 245 M480 40 L470 250"/>
-</g>
-<g fill="#d6ae48">
-<circle cx="100" cy="45" r="6"/>
-<circle cx="35" cy="130" r="6"/>
-<circle cx="130" cy="245" r="6"/>
-<circle cx="480" cy="40" r="6"/>
-<circle cx="565" cy="135" r="6"/>
-<circle cx="470" cy="250" r="6"/>
-</g>
-<circle cx="300" cy="145" r="67" fill="#d6ae48"/>
-<text x="300" y="139" fill="#07172e" font-size="13" text-anchor="middle" font-weight="bold">HOPEBRIDGE</text>
-<text x="300" y="157" fill="#07172e" font-size="13" text-anchor="middle" font-weight="bold">WORLD</text>
-</svg>
-
-<p>Bringing the world together through jobs, business, skills, opportunities and community.</p>
-<button class="btn" onclick="showPage('jobs')">Explore Opportunities</button>
-</div>
-
-<h2>Explore HOPEBRIDGEWORLD</h2>
-<div class="cards">
-<div class="card"><h3>Jobs</h3><p>Discover employment opportunities around the world.</p><button class="btn" onclick="showPage('jobs')">Explore Jobs</button></div>
-<div class="card"><h3>Marketplace</h3><p>Discover products and services.</p><button class="btn" onclick="showPage('market')">Visit Marketplace</button></div>
-<div class="card"><h3>Skills & Learning</h3><p>Learn, develop and improve your skills.</p><button class="btn" onclick="showPage('skills')">Start Learning</button></div>
-<div class="card"><h3>Business</h3><p>Discover business opportunities and connections.</p><button class="btn" onclick="showPage('business')">Explore Business</button></div>
-<div class="card"><h3>Community</h3><p>Connect with people across the world.</p><button class="btn" onclick="showPage('community')">Join Community</button></div>
-</div>
+<section id="home" class="hidden">
+  <div class="hero">
+    <h1>Welcome to HOPEBRIDGEWORLD</h1>
+    <p>One world. Millions of opportunities.</p>
+    <p>Discover jobs, businesses, skills and connections.</p>
+    <button class="primary" onclick="showPage('jobs')">Explore Jobs</button>
+  </div>
 </section>
 
-<section id="jobs" class="page">
-<h1>Global Jobs</h1>
-<p>Find employment opportunities and connect with employers worldwide.</p>
-<div class="card">
-<h3>Job Search</h3>
-<input id="jobSearch" placeholder="Search job title or location">
-<button class="btn" onclick="searchListings('jobSearch','jobListings')">Search Jobs</button>
-</div>
-<div id="jobListings">
-<div class="listing"><h3>Welcome Employers</h3><p>Job opportunities will appear here when published.</p></div>
-</div>
-<h2>Employers</h2>
-<form onsubmit="submitListing(event,'jobListings','Job')">
-<input placeholder="Job title" required>
-<input placeholder="Company name" required>
-<input placeholder="Location" required>
-<textarea placeholder="Job description" required></textarea>
-<button class="btn">Submit Job</button>
-</form>
+<section id="jobs">
+  <div class="hero">
+    <h1>Global Job Opportunities</h1>
+    <p>Your next opportunity could be here.</p>
+    <p>Discover opportunities from around the world.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Find a Job</h2>
+    <input id="search" placeholder="Search job title or company..."
+      oninput="renderJobs()">
+    <input id="location" placeholder="Search country or location..."
+      oninput="renderJobs()">
+    <select id="type" onchange="renderJobs()">
+      <option value="">All Job Types</option>
+      <option>Full-time</option>
+      <option>Part-time</option>
+      <option>Remote</option>
+      <option>Contract</option>
+      <option>Internship</option>
+    </select>
+  </div>
+
+  <div class="panel">
+    <h2>Available Jobs</h2>
+    <div id="jobList"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Are You an Employer?</h2>
+    <p>Share your vacancies and connect with talented people worldwide.</p>
+    <button class="primary" onclick="showPage('post')">
+      Post a Job
+    </button>
+  </div>
 </section>
 
-<section id="market" class="page">
-<h1>Global Marketplace</h1>
-<p>Buy, sell and discover products and services.</p>
-<input id="marketSearch" placeholder="Search products or services">
-<button class="btn" onclick="searchListings('marketSearch','marketListings')">Search Marketplace</button>
-<div id="marketListings">
-<div class="listing"><h3>Marketplace</h3><p>Products and services will appear here when published.</p></div>
-</div>
-<h2>Advertise Your Product</h2>
-<form onsubmit="submitListing(event,'marketListings','Product')">
-<input placeholder="Product or service name" required>
-<input placeholder="Seller name" required>
-<input placeholder="Price" required>
-<textarea placeholder="Product description" required></textarea>
-<button class="btn">Submit Product</button>
-</form>
+<section id="post" class="hidden">
+  <div class="panel">
+    <h2>Post a Job Vacancy</h2>
+    <form id="jobForm">
+      <label>Job Title</label>
+      <input id="jobTitle" required placeholder="e.g. Sales Manager">
+
+      <label>Company Name</label>
+      <input id="company" required placeholder="Company name">
+
+      <label>Country / Location</label>
+      <input id="jobLocation" required placeholder="e.g. Nigeria">
+
+      <label>Job Type</label>
+      <select id="jobType" required>
+        <option value="">Choose job type</option>
+        <option>Full-time</option>
+        <option>Part-time</option>
+        <option>Remote</option>
+        <option>Contract</option>
+        <option>Internship</option>
+      </select>
+
+      <label>Salary / Payment</label>
+      <input id="salary" placeholder="e.g. Negotiable">
+
+      <label>Job Description</label>
+      <textarea id="description" required
+        placeholder="Describe the job, requirements and responsibilities"></textarea>
+
+      <label>Application Email</label>
+      <input id="email" type="email" required
+        placeholder="company@example.com">
+
+      <button class="primary" type="submit">Publish Job</button>
+    </form>
+    <p id="postMessage" class="message"></p>
+    <button class="primary" onclick="showPage('jobs')">Back to Jobs</button>
+  </div>
 </section>
 
-<section id="skills" class="page">
-<h1>Skills & Learning</h1>
-<p>Knowledge creates opportunities. Learn and share your skills.</p>
-<div class="cards">
-<div class="card"><h3>Technology</h3><p>Digital skills, programming and technology.</p></div>
-<div class="card"><h3>Business Skills</h3><p>Entrepreneurship and business development.</p></div>
-<div class="card"><h3>Professional Skills</h3><p>Improve your career and professional abilities.</p></div>
-<div class="card"><h3>Creative Skills</h3><p>Design, art and creative development.</p></div>
-</div>
-<h2>Share a Learning Opportunity</h2>
-<form onsubmit="submitListing(event,'skillListings','Course')">
-<input placeholder="Course or skill title" required>
-<input placeholder="Instructor or organisation" required>
-<textarea placeholder="Describe what people will learn" required></textarea>
-<button class="btn">Submit Learning Opportunity</button>
-</form>
-<div id="skillListings"></div>
+<section id="details" class="hidden">
+  <div class="panel">
+    <div id="jobDetails"></div>
+    <button class="primary" onclick="showPage('jobs')">Back to Jobs</button>
+  </div>
 </section>
 
-<section id="business" class="page">
-<h1>Business Opportunities</h1>
-<p>Connect businesses, entrepreneurs, investors and customers worldwide.</p>
-<div class="cards">
-<div class="card"><h3>Business Connections</h3><p>Meet people and organisations with shared goals.</p></div>
-<div class="card"><h3>Promote Your Business</h3><p>Advertise your products and services.</p></div>
-<div class="card"><h3>Partnerships</h3><p>Discover opportunities to work together.</p></div>
-</div>
-<h2>Submit a Business Opportunity</h2>
-<form onsubmit="submitListing(event,'businessListings','Business')">
-<input placeholder="Business name" required>
-<input placeholder="Contact details" required>
-<textarea placeholder="Describe your business opportunity" required></textarea>
-<button class="btn">Submit Opportunity</button>
-</form>
-<div id="businessListings"></div>
+<section id="market" class="hidden">
+  <div class="panel">
+    <h2>HOPEBRIDGEWORLD Marketplace</h2>
+    <p>Discover products, services and business opportunities.</p>
+    <p>Our marketplace is under development.</p>
+  </div>
 </section>
 
-<section id="community" class="page">
-<h1>Global Community</h1>
-<p>A place to connect, share ideas and support one another.</p>
-<div class="cards">
-<div class="card"><h3>Connect</h3><p>Build meaningful connections across countries.</p></div>
-<div class="card"><h3>Share Ideas</h3><p>Exchange knowledge and experiences.</p></div>
-<div class="card"><h3>Support</h3><p>Discover ways to help communities and individuals.</p></div>
-</div>
-<h2>Share With the Community</h2>
-<form onsubmit="submitListing(event,'communityListings','Community Post')">
-<input placeholder="Your topic" required>
-<textarea placeholder="Write your message" required></textarea>
-<button class="btn">Submit Post</button>
-</form>
-<div id="communityListings"></div>
+<section id="skills" class="hidden">
+  <div class="panel">
+    <h2>Skills & Learning</h2>
+    <p>Learn new skills. Improve your knowledge. Build your future.</p>
+    <p>Our learning centre is under development.</p>
+  </div>
 </section>
 
-<section id="about" class="page">
-<h1>About HOPEBRIDGEWORLD</h1>
-<p>HOPEBRIDGEWORLD is a worldwide platform designed to connect people and create opportunities.</p>
-<h2>Our Mission</h2>
-<p>To bring people together and make opportunities more accessible through technology.</p>
-<h2>Our Vision</h2>
-<p>A connected world where everyone has the opportunity to learn, grow, work and succeed.</p>
-<h2>Our Values</h2>
-<p>Unity • Opportunity • Innovation • Community • Growth</p>
+<section id="business" class="hidden">
+  <div class="panel">
+    <h2>Business Opportunities</h2>
+    <p>Connect businesses with customers and opportunities worldwide.</p>
+    <p>Business registration and advertising features are coming soon.</p>
+  </div>
 </section>
 
-<section id="contact" class="page">
-<h1>Contact Us</h1>
-<p>Have a question, suggestion or partnership proposal? Reach out to HOPEBRIDGEWORLD.</p>
-<form onsubmit="event.preventDefault();alert('Thank you! Contact form connection will be activated in the next development stage.')">
-<input placeholder="Your name" required>
-<input type="email" placeholder="Your email address" required>
-<textarea placeholder="Your message" required></textarea>
-<button class="btn">Send Message</button>
-</form>
+<section id="community" class="hidden">
+  <div class="panel">
+    <h2>Community Support</h2>
+    <p>A place to connect, share ideas and support one another.</p>
+    <p>Our community features are under development.</p>
+  </div>
 </section>
 
 </main>
 
 <footer>
-<div class="brand">HOPEBRIDGEWORLD</div>
-<p>Connecting People. Creating Opportunities. Changing Lives.</p>
-<p class="small">A world of opportunities, connected.</p>
-<p class="small">© 2026 HOPEBRIDGEWORLD. All rights reserved.</p>
+  <div class="logo">HOPEBRIDGEWORLD</div>
+  <p>Connecting People. Creating Opportunities. Changing Lives.</p>
+  <p>Building a world where everyone has an opportunity.</p>
+  <p>© 2026 HOPEBRIDGEWORLD. All rights reserved.</p>
 </footer>
 
 <script>
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-const page=document.getElementById(id);
-if(page) page.classList.add('active');
-window.scrollTo(0,0);
+const starterJobs = [
+  {
+    id:1,
+    title:"Sales Representative",
+    company:"Global Opportunities",
+    location:"Nigeria",
+    type:"Full-time",
+    salary:"Negotiable",
+    description:"We are looking for a motivated sales representative. Applicants should have good communication and customer service skills.",
+    email:"jobs@example.com"
+  },
+  {
+    id:2,
+    title:"Remote Customer Support",
+    company:"Worldwide Connect",
+    location:"Remote",
+    type:"Remote",
+    salary:"Negotiable",
+    description:"Help customers, answer questions and provide excellent support. Good communication skills are required.",
+    email:"jobs@example.com"
+  }
+];
+
+function getJobs(){
+  try{
+    return JSON.parse(localStorage.getItem("hb_jobs")) || starterJobs;
+  }catch(e){
+    return starterJobs;
+  }
 }
 
-function submitListing(event,target,type){
-event.preventDefault();
-const form=event.target;
-const values=Array.from(form.querySelectorAll('input,textarea')).map(x=>x.value.trim());
-const listing=document.createElement('div');
-listing.className='listing';
-const title=document.createElement('h3');
-title.textContent=values[0] || type;
-listing.appendChild(title);
-values.slice(1).forEach(value=>{
-const p=document.createElement('p');
-p.textContent=value;
-listing.appendChild(p);
-});
-const label=document.createElement('p');
-label.className='small';
-label.textContent='Sample local submission — not yet published to a shared database.';
-listing.appendChild(label);
-document.getElementById(target).prepend(listing);
-form.reset();
-alert('Your submission has been added to this page preview.');
+function saveJobs(jobs){
+  localStorage.setItem("hb_jobs",JSON.stringify(jobs));
 }
 
-function searchListings(inputId,targetId){
-const term=document.getElementById(inputId).value.toLowerCase();
-const items=document.getElementById(targetId).children;
-let found=0;
-Array.from(items).forEach(item=>{
-const match=item.textContent.toLowerCase().includes(term);
-item.style.display=match?'block':'none';
-if(match) found++;
-});
-if(!found) alert('No matching listings found.');
+if(!localStorage.getItem("hb_jobs")){
+  saveJobs(starterJobs);
 }
+
+function showPage(page){
+  document.querySelectorAll("main section").forEach(s=>{
+    s.classList.add("hidden");
+  });
+  const target=document.getElementById(page);
+  if(target) target.classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function renderJobs(){
+  const list=document.getElementById("jobList");
+  const search=document.getElementById("search").value.toLowerCase();
+  const location=document.getElementById("location").value.toLowerCase();
+  const type=document.getElementById("type").value;
+
+  const jobs=getJobs().filter(job=>{
+    return (
+      (job.title+" "+job.company).toLowerCase().includes(search) &&
+      job.location.toLowerCase().includes(location) &&
+      (!type || job.type===type)
+    );
+  });
+
+  if(!jobs.length){
+    list.innerHTML="<p>No matching jobs found. Try another search.</p>";
+    return;
+  }
+
+  list.innerHTML=jobs.map(job=>`
+    <div class="job">
+      <h3>${escapeHTML(job.title)}</h3>
+      <strong>${escapeHTML(job.company)}</strong><br>
+      <small>${escapeHTML(job.location)}</small><br>
+      <span class="tag">${escapeHTML(job.type)}</span>
+      <p>${escapeHTML(job.salary || "Negotiable")}</p>
+      <button class="primary" onclick="viewJob(${job.id})">
+        View Details
+      </button>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function viewJob(id){
+  const job=getJobs().find(j=>j.id===id);
+  if(!job)return;
+
+  document.getElementById("jobDetails").innerHTML=`
+    <h2>${escapeHTML(job.title)}</h2>
+    <h3>${escapeHTML(job.company)}</h3>
+    <p><strong>Location:</strong> ${escapeHTML(job.location)}</p>
+    <p><strong>Job Type:</strong> ${escapeHTML(job.type)}</p>
+    <p><strong>Salary:</strong> ${escapeHTML(job.salary || "Negotiable")}</p>
+    <h3>Job Description</h3>
+    <p>${escapeHTML(job.description)}</p>
+    <p><strong>Application email:</strong> ${escapeHTML(job.email)}</p>
+    <a href="mailto:${encodeURIComponent(job.email)}?subject=${encodeURIComponent("Job Application: "+job.title)}">
+      <button class="primary">Apply by Email</button>
+    </a>
+  `;
+  showPage("details");
+}
+
+document.getElementById("jobForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const jobs=getJobs();
+  const newJob={
+    id:Date.now(),
+    title:document.getElementById("jobTitle").value.trim(),
+    company:document.getElementById("company").value.trim(),
+    location:document.getElementById("jobLocation").value.trim(),
+    type:document.getElementById("jobType").value,
+    salary:document.getElementById("salary").value.trim() || "Negotiable",
+    description:document.getElementById("description").value.trim(),
+    email:document.getElementById("email").value.trim()
+  };
+
+  jobs.unshift(newJob);
+  saveJobs(jobs);
+
+  document.getElementById("postMessage").textContent=
+    "Job saved in this browser's test storage!";
+
+  this.reset();
+  renderJobs();
+});
+
+renderJobs();
 </script>
 </body>
 </html>
