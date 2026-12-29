@@ -1,439 +1,514 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07172e">
 <title>HOPEBRIDGEWORLD | Connecting People</title>
+<meta name="description" content="HOPEBRIDGEWORLD connects people worldwide through jobs, marketplace, skills, business and community opportunities.">
+
 <style>
 :root {
-  --navy:#07172e;
-  --navy2:#10294a;
-  --gold:#e8bd60;
+  --navy:#101d3a;
+  --navy2:#192b50;
+  --gold:#e4b94f;
   --white:#ffffff;
-  --muted:#bdc9d9;
+  --light:#f3f5fa;
+  --text:#202b40;
+  --muted:#68748a;
 }
 * {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
 body {
-  font-family:Arial,sans-serif;
-  background:var(--navy);
-  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
   line-height:1.6;
 }
-a {color:inherit;text-decoration:none}
-button {cursor:pointer;font:inherit}
 header {
-  position:sticky;top:0;z-index:100;
-  background:#07172ef5;
-  border-bottom:1px solid #b990493d;
-  padding:15px 5%;
-}
-.nav {
-  max-width:1200px;margin:auto;
-  display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
+  background:var(--navy);
+  color:white;
+  padding:16px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 3px 12px #0002;
 }
 .logo {
-  color:var(--gold);font-size:21px;
-  font-weight:900;letter-spacing:1px;
+  font-size:22px;
+  font-weight:800;
+  color:var(--gold);
+  letter-spacing:1px;
 }
 .logo span {color:white}
-nav {display:flex;align-items:center;gap:18px}
-nav a {font-size:13px;color:#e0e7f0}
-nav a:hover {color:var(--gold)}
-.menu {
-  display:none;background:none;
-  color:var(--gold);border:1px solid var(--gold);
-  padding:7px 12px;border-radius:6px;
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
 }
+nav button {
+  border:0;
+  background:transparent;
+  color:white;
+  padding:9px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:13px;
+}
+nav button:hover,nav button.active {
+  background:var(--gold);
+  color:var(--navy);
+}
+.page {display:none;min-height:75vh}
+.page.active {display:block}
+.container {max-width:1150px;margin:auto;padding:35px 5%}
 .hero {
-  min-height:590px;
-  display:flex;align-items:center;
-  justify-content:center;text-align:center;
-  padding:65px 6%;
-  background:radial-gradient(ellipse at center,#17375b 0%,#07172e 70%);
-  overflow:hidden;
+  background:linear-gradient(135deg,#101d3a,#263e6b);
+  color:white;
+  text-align:center;
+  padding:65px 6% 55px;
 }
-.hero-content {max-width:850px}
-.earth {
-  width:min(100%,620px);margin:0 auto 20px;
-  display:block;
-}
-.hero h1 {
-  font-size:clamp(35px,7vw,65px);
-  line-height:1.1;margin-bottom:20px;
-  color:var(--gold);
-}
-.hero h1 span {color:white}
+.hero h1 {font-size:clamp(30px,6vw,52px);line-height:1.2}
+.hero h1 span {color:var(--gold)}
 .hero p {
-  color:var(--muted);font-size:18px;
-  max-width:650px;margin:0 auto 28px;
+  max-width:650px;
+  margin:18px auto;
+  color:#e4e9f5;
+  font-size:16px;
 }
 .gold {color:var(--gold)}
 .btn {
-  display:inline-block;border:0;
-  border-radius:7px;padding:13px 23px;
-  background:var(--gold);color:var(--navy);
-  font-weight:bold;margin:5px;
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  border-radius:7px;
+  padding:12px 20px;
+  font-weight:bold;
+  cursor:pointer;
+  display:inline-block;
+  margin:6px 4px;
 }
-.btn:hover {background:#ffd77f}
+.btn:hover {opacity:.85}
 .btn-outline {
-  background:transparent;color:var(--gold);
+  background:transparent;
+  color:white;
   border:1px solid var(--gold);
 }
-section {padding:75px 6%}
-.container {max-width:1150px;margin:auto}
+.world {
+  margin:30px auto;
+  max-width:650px;
+  width:100%;
+}
+.world svg {width:100%;height:auto}
 .section-title {
-  text-align:center;font-size:32px;
-  color:var(--gold);margin-bottom:12px;
+  font-size:27px;
+  color:var(--navy);
+  margin-bottom:8px;
 }
-.section-intro {
-  text-align:center;color:var(--muted);
-  max-width:700px;margin:0 auto 38px;
-}
+.subtitle {color:var(--muted);margin-bottom:24px}
 .grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:20px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-top:22px;
 }
 .card {
-  background:var(--navy2);
-  border:1px solid #d9ae5738;
-  border-radius:12px;padding:25px;
+  background:white;
+  border-radius:12px;
+  padding:23px;
+  box-shadow:0 3px 14px #18294b0c;
+  border:1px solid #e7eaf1;
+}
+.card h3 {color:var(--navy);margin:8px 0}
+.card p {color:var(--muted);font-size:14px}
+.card .symbol {font-size:30px}
+.card .btn {margin:14px 0 0}
+.feature {
+  cursor:pointer;
   transition:.2s;
 }
-.card:hover {
-  transform:translateY(-4px);
-  border-color:var(--gold);
-}
-.card .symbol {font-size:34px;margin-bottom:12px}
-.card h3 {color:var(--gold);margin-bottom:10px}
-.card p {color:var(--muted);font-size:14px}
-.card a {display:inline-block;color:var(--gold);margin-top:15px;font-weight:bold}
-.light-section {background:#0b203b}
-.about {
-  max-width:850px;margin:auto;text-align:center;
-}
-.about p {color:var(--muted);margin:15px 0}
-.search-box {
-  display:flex;max-width:550px;margin:0 auto 30px;
-  gap:8px;
-}
-.search-box input {
-  flex:1;min-width:0;padding:13px;
-  border-radius:7px;border:1px solid #8a9ab0;
+.feature:hover {transform:translateY(-4px);border-color:var(--gold)}
+.search {
+  width:100%;
+  max-width:550px;
+  padding:14px;
+  border:1px solid #d8deea;
+  border-radius:8px;
+  font-size:15px;
+  margin:10px 0 20px;
 }
 input,textarea,select {
-  font:inherit;
+  width:100%;
+  padding:13px;
+  border:1px solid #d8deea;
+  border-radius:7px;
+  margin:8px 0 15px;
+  font-size:15px;
+  font-family:inherit;
 }
-input:focus,textarea:focus,select:focus {
-  outline:2px solid var(--gold);
+textarea {min-height:110px}
+.form-box {max-width:600px;background:white;padding:25px;border-radius:12px}
+.tag {
+  display:inline-block;
+  background:#fff2cf;
+  color:#755512;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:12px;
+  margin:7px 0;
 }
+.notice {
+  background:#fff8e5;
+  border-left:4px solid var(--gold);
+  padding:14px;
+  margin:18px 0;
+  border-radius:5px;
+  color:#66501e;
+  font-size:14px;
+}
+.empty {padding:20px;color:var(--muted)}
 footer {
-  background:#040d1b;padding:45px 6% 20px;
+  background:var(--navy);
+  color:white;
   text-align:center;
+  padding:30px 15px;
+  margin-top:35px;
 }
-footer p {color:var(--muted);font-size:13px}
-.footer-links {
-  display:flex;flex-wrap:wrap;
-  justify-content:center;gap:18px;margin:20px 0;
+footer p {font-size:13px;color:#d5dced;margin:6px}
+footer button {
+  border:0;background:none;color:var(--gold);
+  cursor:pointer;padding:5px;
 }
-.footer-links a {color:var(--gold);font-size:13px}
-.modal {
-  display:none;position:fixed;inset:0;
-  z-index:200;background:#000b;
-  align-items:center;justify-content:center;
-  padding:20px;
-}
-.modal-box {
-  background:var(--navy2);border:1px solid var(--gold);
-  border-radius:12px;padding:25px;
-  width:100%;max-width:420px;
-  max-height:90vh;overflow:auto;
-}
-.modal-box h2 {color:var(--gold);margin-bottom:15px}
-.modal-box input,.modal-box textarea {
-  display:block;width:100%;padding:12px;
-  margin:12px 0;border-radius:6px;
-  border:1px solid #8797aa;background:white;
-  color:#111;
-}
-.close {
-  float:right;background:none;border:0;
-  color:var(--gold);font-size:25px;
-}
-.notice {color:var(--muted);font-size:12px;margin-top:12px}
-@media(max-width:850px) {
-  .menu {display:block}
-  nav {
-    display:none;position:absolute;top:65px;
-    left:0;width:100%;background:#07172e;
-    padding:20px;flex-direction:column;
-    align-items:flex-start;border-bottom:1px solid var(--gold);
-  }
-  nav.show {display:flex}
-}
-@media(max-width:480px) {
-  header {padding:13px 4%}
-  .logo {font-size:17px}
-  .hero {min-height:530px;padding:45px 5%}
-  .hero p {font-size:15px}
-  section {padding:55px 5%}
-  .section-title {font-size:27px}
+@media(max-width:650px) {
+  header {justify-content:center}
+  nav {justify-content:center}
+  nav button {font-size:12px;padding:8px 7px}
+  .hero {padding:48px 5%}
+  .container {padding:28px 5%}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="nav">
-    <a class="logo" href="#home">HOPEBRIDGE<span>WORLD</span></a>
-    <button class="menu" onclick="toggleMenu()">☰ MENU</button>
-    <nav id="navigation">
-      <a href="#home" onclick="closeMenu()">Home</a>
-      <a href="#jobs" onclick="closeMenu()">Jobs</a>
-      <a href="#marketplace" onclick="closeMenu()">Marketplace</a>
-      <a href="#skills" onclick="closeMenu()">Skills</a>
-      <a href="#business" onclick="closeMenu()">Business</a>
-      <a href="#community" onclick="closeMenu()">Community</a>
-      <a href="#about" onclick="closeMenu()">About</a>
-      <button class="btn" onclick="openModal('register')">Join Us</button>
-    </nav>
-  </div>
+  <div class="logo">HOPEBRIDGE<span>WORLD</span></div>
+  <nav id="navigation">
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('jobs',this)">Jobs</button>
+    <button onclick="showPage('market',this)">Marketplace</button>
+    <button onclick="showPage('skills',this)">Skills</button>
+    <button onclick="showPage('business',this)">Business</button>
+    <button onclick="showPage('community',this)">Community</button>
+    <button onclick="showPage('support',this)">Support</button>
+    <button onclick="showPage('about',this)">About</button>
+    <button onclick="showPage('contact',this)">Contact</button>
+  </nav>
 </header>
 
-<main>
-<section class="hero" id="home">
- <div class="hero-content">
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Welcome to <span>HOPEBRIDGEWORLD</span></h1>
+    <p>Connecting People. Creating Opportunities. Changing Lives.</p>
 
-  <svg class="earth" viewBox="0 0 700 280" role="img" aria-label="Golden connections linking people around the world">
-   <defs>
-    <radialGradient id="globe">
-     <stop offset="0%" stop-color="#254a70"/>
-     <stop offset="100%" stop-color="#0a1c35"/>
-    </radialGradient>
-   </defs>
-   <circle cx="350" cy="135" r="115" fill="url(#globe)" stroke="#d9b15e" stroke-width="1.5"/>
-   <ellipse cx="350" cy="135" rx="53" ry="115" fill="none" stroke="#b99049" opacity=".45"/>
-   <ellipse cx="350" cy="135" rx="105" ry="48" fill="none" stroke="#b99049" opacity=".4"/>
-   <path d="M240 135 H460 M350 20 V250" stroke="#b99049" opacity=".35"/>
-   <g fill="none" stroke="#edc66f" stroke-width="2">
-    <path d="M85 60 Q215 10 350 135 T615 45"/>
-    <path d="M65 205 Q210 270 350 135 T630 205"/>
-    <path d="M85 60 Q200 145 350 135 T615 45"/>
-    <path d="M65 205 Q230 95 350 135 T630 205"/>
-    <path d="M85 60 L65 205 L350 135 L615 45 L630 205"/>
-   </g>
-   <g fill="#f3cb76">
-    <circle cx="85" cy="60" r="5"/>
-    <circle cx="65" cy="205" r="5"/>
-    <circle cx="615" cy="45" r="5"/>
-    <circle cx="630" cy="205" r="5"/>
-    <circle cx="350" cy="135" r="7"/>
-   </g>
-   <text x="350" y="142" text-anchor="middle" fill="#fff" font-size="17" font-weight="bold">HOPEBRIDGE</text>
-   <text x="350" y="160" text-anchor="middle" fill="#e8bd60" font-size="12">WORLD</text>
-  </svg>
+    <div class="world">
+      <svg viewBox="0 0 650 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="earth">
+            <stop stop-color="#263e6b"/>
+            <stop offset="1" stop-color="#101d3a"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="325" cy="150" rx="270" ry="125" fill="url(#earth)" stroke="#e4b94f" stroke-opacity=".3"/>
+        <g fill="none" stroke="#e4b94f" stroke-width="2">
+          <path d="M80 145 Q190 5 325 145 Q470 260 570 100"/>
+          <path d="M90 190 Q250 45 325 145 Q430 210 555 155"/>
+          <path d="M150 90 Q325 260 500 85"/>
+          <path d="M325 145 Q200 70 120 115"/>
+        </g>
+        <g fill="#e4b94f">
+          <circle cx="120" cy="115" r="5"/>
+          <circle cx="325" cy="145" r="7"/>
+          <circle cx="500" cy="85" r="5"/>
+          <circle cx="555" cy="155" r="5"/>
+          <circle cx="80" cy="145" r="5"/>
+        </g>
+        <text x="325" y="138" text-anchor="middle" fill="#e4b94f" font-size="22" font-weight="bold">HOPEBRIDGE</text>
+        <text x="325" y="162" text-anchor="middle" fill="white" font-size="15">WORLD</text>
+      </svg>
+    </div>
 
-  <h1>HOPEBRIDGE<span>WORLD</span></h1>
-  <p>Connecting People. Creating Opportunities. Changing Lives.</p>
-  <p>One world. Unlimited opportunities. A global community where people connect, learn, work and grow together.</p>
-  <a href="#opportunities" class="btn">Explore Opportunities</a>
-  <button class="btn btn-outline" onclick="openModal('register')">Join HOPEBRIDGEWORLD</button>
- </div>
-</section>
-
-<section id="opportunities">
- <div class="container">
-  <h2 class="section-title">Explore Opportunities</h2>
-  <p class="section-intro">Discover opportunities, share your talents and connect with people across the world.</p>
-  <div class="grid">
-   <article class="card" id="jobs">
-    <div class="symbol">💼</div>
-    <h3>Jobs & Careers</h3>
-    <p>Discover employment opportunities and connect with potential employers worldwide.</p>
-    <a href="#" onclick="showNotice('Jobs');return false">Explore Jobs →</a>
-   </article>
-   <article class="card" id="marketplace">
-    <div class="symbol">🛍️</div>
-    <h3>Marketplace</h3>
-    <p>Discover products and services. Give businesses and entrepreneurs a place to grow.</p>
-    <a href="#" onclick="showNotice('Marketplace');return false">Explore Marketplace →</a>
-   </article>
-   <article class="card" id="skills">
-    <div class="symbol">🎓</div>
-    <h3>Skills & Learning</h3>
-    <p>Learn new skills, share knowledge and develop your potential.</p>
-    <a href="#" onclick="showNotice('Skills & Learning');return false">Start Learning →</a>
-   </article>
-   <article class="card" id="business">
-    <div class="symbol">🚀</div>
-    <h3>Business Opportunities</h3>
-    <p>Connect entrepreneurs, discover ideas and explore business opportunities.</p>
-    <a href="#" onclick="showNotice('Business Opportunities');return false">Explore Business →</a>
-   </article>
-   <article class="card" id="community">
-    <div class="symbol">🤝</div>
-    <h3>Community Support</h3>
-    <p>Build meaningful relationships and discover ways to support one another.</p>
-    <a href="#" onclick="showNotice('Community Support');return false">Join Community →</a>
-   </article>
-   <article class="card" id="connections">
-    <div class="symbol">🌍</div>
-    <h3>Connect With People</h3>
-    <p>Meet people, exchange ideas and build connections across borders.</p>
-    <a href="#" onclick="showNotice('Connect With People');return false">Connect →</a>
-   </article>
+    <button class="btn" onclick="showPage('jobs')">Explore Opportunities</button>
+    <button class="btn btn-outline" onclick="showPage('about')">Discover Our Mission</button>
   </div>
- </div>
-</section>
 
-<section class="light-section" id="discover">
- <div class="container">
-  <h2 class="section-title">Discover HOPEBRIDGEWORLD</h2>
-  <p class="section-intro">Your gateway to a world of connections and possibilities.</p>
-  <div class="search-box">
-   <input id="searchInput" type="search" placeholder="Search opportunities...">
-   <button class="btn" onclick="searchSections()">Search</button>
+  <div class="container">
+    <h2 class="section-title">Explore Our World</h2>
+    <p class="subtitle">One platform. Many opportunities. A connected world.</p>
+
+    <div class="grid">
+      <div class="card feature" onclick="showPage('jobs')">
+        <div class="symbol">💼</div>
+        <h3>Jobs & Careers</h3>
+        <p>Discover employment opportunities and career possibilities.</p>
+        <button class="btn">Explore Jobs</button>
+      </div>
+      <div class="card feature" onclick="showPage('market')">
+        <div class="symbol">🛍️</div>
+        <h3>Marketplace</h3>
+        <p>Discover products, services and business offers.</p>
+        <button class="btn">Visit Market</button>
+      </div>
+      <div class="card feature" onclick="showPage('skills')">
+        <div class="symbol">🎓</div>
+        <h3>Skills & Learning</h3>
+        <p>Learn, develop and improve your skills.</p>
+        <button class="btn">Start Learning</button>
+      </div>
+      <div class="card feature" onclick="showPage('business')">
+        <div class="symbol">🌍</div>
+        <h3>Business Opportunities</h3>
+        <p>Discover opportunities to grow and promote businesses.</p>
+        <button class="btn">Explore Business</button>
+      </div>
+      <div class="card feature" onclick="showPage('community')">
+        <div class="symbol">🤝</div>
+        <h3>Community</h3>
+        <p>Connect with people and build meaningful relationships.</p>
+        <button class="btn">Join Community</button>
+      </div>
+      <div class="card feature" onclick="showPage('support')">
+        <div class="symbol">❤️</div>
+        <h3>Community Support</h3>
+        <p>Discover ways to give and receive support.</p>
+        <button class="btn">Learn More</button>
+      </div>
+    </div>
   </div>
-  <p id="searchMessage" style="text-align:center;color:#e8bd60"></p>
- </div>
 </section>
 
-<section id="about">
- <div class="container about">
-  <h2 class="section-title">About HOPEBRIDGEWORLD</h2>
-  <p>HOPEBRIDGEWORLD is a worldwide platform created to connect people and create opportunities.</p>
-  <p>Our vision is to bring individuals, businesses, entrepreneurs and communities together through jobs, marketplaces, education, business opportunities and meaningful connections.</p>
-  <p class="gold"><strong>Everyone Worldwide. One Connected Community.</strong></p>
- </div>
+<!-- JOBS -->
+<section id="jobs" class="page">
+  <div class="container">
+    <h2 class="section-title">💼 Jobs & Careers</h2>
+    <p class="subtitle">Explore employment and career opportunities worldwide.</p>
+    <input class="search" id="jobSearch" placeholder="Search jobs or locations..." oninput="filterCards('jobSearch','jobList')">
+    <div class="notice">These are demonstration listings. Real employer-posted vacancies and applications will be enabled when the platform's database is connected.</div>
+    <div class="grid" id="jobList">
+      <div class="card searchable">
+        <span class="tag">Demonstration</span>
+        <h3>Customer Service Assistant</h3>
+        <p>Location: Worldwide / Remote</p>
+        <p>Category: Customer Support</p>
+        <button class="btn" onclick="showPage('contact')">Enquire</button>
+      </div>
+      <div class="card searchable">
+        <span class="tag">Demonstration</span>
+        <h3>Graphic Designer</h3>
+        <p>Location: Remote</p>
+        <p>Category: Creative</p>
+        <button class="btn" onclick="showPage('contact')">Enquire</button>
+      </div>
+      <div class="card searchable">
+        <span class="tag">Demonstration</span>
+        <h3>Sales Representative</h3>
+        <p>Location: International</p>
+        <p>Category: Sales</p>
+        <button class="btn" onclick="showPage('contact')">Enquire</button>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="light-section" id="join">
- <div class="container about">
-  <h2 class="section-title">Your Journey Starts Here</h2>
-  <p>Be part of a growing global community. Connect, discover opportunities and help create a better-connected world.</p>
-  <button class="btn" onclick="openModal('register')">Create Your Account</button>
-  <button class="btn btn-outline" onclick="openModal('login')">Login</button>
- </div>
+<!-- MARKETPLACE -->
+<section id="market" class="page">
+  <div class="container">
+    <h2 class="section-title">🛍️ HOPEBRIDGE Marketplace</h2>
+    <p class="subtitle">A place to discover products and services.</p>
+    <input class="search" id="marketSearch" placeholder="Search products or services..." oninput="filterCards('marketSearch','marketList')">
+    <div class="notice">Marketplace examples are demonstrations, not products currently available for purchase.</div>
+    <div class="grid" id="marketList">
+      <div class="card searchable">
+        <div class="symbol">👕</div>
+        <h3>Fashion & Clothing</h3>
+        <p>Clothing, shoes and accessories.</p>
+        <button class="btn" onclick="showPage('contact')">Enquire</button>
+      </div>
+      <div class="card searchable">
+        <div class="symbol">📱</div>
+        <h3>Electronics</h3>
+        <p>Phones, computers and accessories.</p>
+        <button class="btn" onclick="showPage('contact')">Enquire</button>
+      </div>
+      <div class="card searchable">
+        <div class="symbol">🏠</div>
+        <h3>Home & Living</h3>
+        <p>Home products and household services.</p>
+        <button class="btn" onclick="showPage('contact')">Enquire</button>
+      </div>
+      <div class="card searchable">
+        <div class="symbol">🛠️</div>
+        <h3>Professional Services</h3>
+        <p>Discover services offered by businesses.</p>
+        <button class="btn" onclick="showPage('contact')">Enquire</button>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="contact">
- <div class="container about">
-  <h2 class="section-title">Contact Us</h2>
-  <p>Have a question, suggestion or partnership idea?</p>
-  <button class="btn" onclick="openModal('contact')">Send Us a Message</button>
- </div>
+<!-- SKILLS -->
+<section id="skills" class="page">
+  <div class="container">
+    <h2 class="section-title">🎓 Skills & Learning</h2>
+    <p class="subtitle">Knowledge creates opportunities. Build your future.</p>
+    <div class="grid">
+      <div class="card"><div class="symbol">💻</div><h3>Technology</h3><p>Digital skills, computing and technology.</p></div>
+      <div class="card"><div class="symbol">🎨</div><h3>Creative Skills</h3><p>Design, photography and creative development.</p></div>
+      <div class="card"><div class="symbol">📊</div><h3>Business Skills</h3><p>Entrepreneurship, marketing and management.</p></div>
+      <div class="card"><div class="symbol">🗣️</div><h3>Languages</h3><p>Communication and language development.</p></div>
+    </div>
+  </div>
 </section>
-</main>
+
+<!-- BUSINESS -->
+<section id="business" class="page">
+  <div class="container">
+    <h2 class="section-title">🌍 Business Opportunities</h2>
+    <p class="subtitle">Helping businesses reach people around the world.</p>
+    <div class="grid">
+      <div class="card"><h3>Promote Your Business</h3><p>Businesses will be able to advertise their products and services.</p></div>
+      <div class="card"><h3>Find Opportunities</h3><p>Discover partnerships and business connections.</p></div>
+      <div class="card"><h3>Global Exposure</h3><p>Reach a wider audience through HOPEBRIDGEWORLD.</p></div>
+    </div>
+    <div class="notice">Business advertising registration and paid promotion will be activated after account and payment integration.</div>
+    <button class="btn" onclick="showPage('contact')">Business Enquiry</button>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="page">
+  <div class="container">
+    <h2 class="section-title">🤝 Global Community</h2>
+    <p class="subtitle">Connecting people, ideas and opportunities across borders.</p>
+    <div class="grid">
+      <div class="card"><h3>Meet People</h3><p>Discover new connections around the world.</p></div>
+      <div class="card"><h3>Share Ideas</h3><p>Exchange knowledge and experiences.</p></div>
+      <div class="card"><h3>Build Connections</h3><p>Create meaningful personal and professional relationships.</p></div>
+    </div>
+    <div class="notice">Community profiles, posts and private messaging will require secure account and database integration.</div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="page">
+  <div class="container">
+    <h2 class="section-title">❤️ Community Support</h2>
+    <p class="subtitle">A bridge of hope, kindness and opportunity.</p>
+    <div class="grid">
+      <div class="card"><h3>Give Support</h3><p>Discover ways to contribute to community initiatives.</p></div>
+      <div class="card"><h3>Seek Opportunities</h3><p>Find information about available support programmes.</p></div>
+      <div class="card"><h3>Connect & Help</h3><p>Bring people and helpful resources together.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <div class="container">
+    <h2 class="section-title">About HOPEBRIDGEWORLD</h2>
+    <p class="subtitle">Connecting People. Creating Opportunities. Changing Lives.</p>
+    <div class="card">
+      <h3>Our Vision</h3>
+      <p>To build a worldwide platform where people can discover opportunities, develop skills, connect with others and grow together.</p>
+      <br>
+      <h3>Our Mission</h3>
+      <p>To bridge the gap between people, employment, businesses, learning and community support through accessible digital connections.</p>
+      <br>
+      <h3>Our Values</h3>
+      <p>Opportunity. Connection. Trust. Inclusion. Progress.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+  <div class="container">
+    <h2 class="section-title">Contact HOPEBRIDGEWORLD</h2>
+    <p class="subtitle">We welcome enquiries, suggestions and partnership interest.</p>
+    <div class="form-box">
+      <form onsubmit="sendMessage(event)">
+        <label>Your Name</label>
+        <input id="contactName" required placeholder="Enter your name">
+        <label>Your Email</label>
+        <input id="contactEmail" type="email" required placeholder="Enter your email">
+        <label>Subject</label>
+        <select id="contactSubject">
+          <option>General Enquiry</option>
+          <option>Jobs</option>
+          <option>Marketplace</option>
+          <option>Business Partnership</option>
+          <option>Technical Support</option>
+        </select>
+        <label>Your Message</label>
+        <textarea id="contactMessage" required placeholder="Write your message..."></textarea>
+        <button class="btn" type="submit">Prepare Message</button>
+      </form>
+      <p id="formResult"></p>
+      <div class="notice">This form currently prepares an email on your device. It does not yet send or store messages on a server.</div>
+    </div>
+  </div>
+</section>
 
 <footer>
- <a class="logo" href="#home">HOPEBRIDGEWORLD</a>
- <div class="footer-links">
-  <a href="#home">Home</a>
-  <a href="#jobs">Jobs</a>
-  <a href="#marketplace">Marketplace</a>
-  <a href="#skills">Learning</a>
-  <a href="#business">Business</a>
-  <a href="#about">About</a>
-  <a href="#contact">Contact</a>
- </div>
- <p>Connecting People. Creating Opportunities. Changing Lives.</p>
- <p style="margin-top:15px">© <span id="year"></span> HOPEBRIDGEWORLD. All rights reserved.</p>
- <p style="margin-top:8px">A world without limits. A future full of possibilities.</p>
+  <div class="logo">HOPEBRIDGEWORLD</div>
+  <p>Connecting People. Creating Opportunities. Changing Lives.</p>
+  <p>Building a world of connections and opportunities.</p>
+  <p>© 2026 HOPEBRIDGEWORLD. All rights reserved.</p>
+  <button onclick="showPage('about')">About</button>
+  <button onclick="showPage('contact')">Contact</button>
+  <button onclick="showPage('home')">Home</button>
 </footer>
 
-<div class="modal" id="modal" onclick="outsideClose(event)">
- <div class="modal-box">
-  <button class="close" onclick="closeModal()">×</button>
-  <h2 id="modalTitle">Welcome</h2>
-  <form id="mainForm" onsubmit="submitForm(event)">
-   <div id="formFields"></div>
-   <button class="btn" type="submit" id="submitButton">Continue</button>
-  </form>
-  <p class="notice" id="modalNotice"></p>
- </div>
-</div>
-
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
+function showPage(page,button) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const target=document.getElementById(page);
+  if(target) target.classList.add('active');
 
-function toggleMenu() {
- document.getElementById('navigation').classList.toggle('show');
+  document.querySelectorAll('#navigation button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  else {
+    const navButton=[...document.querySelectorAll('#navigation button')]
+      .find(b=>b.getAttribute('onclick').includes("'"+page+"'"));
+    if(navButton) navButton.classList.add('active');
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function closeMenu() {
- document.getElementById('navigation').classList.remove('show');
-}
-function showNotice(name) {
- alert(name + ' will be developed in the next platform development stage.');
-}
-function searchSections() {
- const query = document.getElementById('searchInput').value.trim().toLowerCase();
- const message = document.getElementById('searchMessage');
- if (!query) {
-  message.textContent = 'Please enter something to search.';
-  return;
- }
- const cards = document.querySelectorAll('#opportunities .card');
- let found = false;
- cards.forEach(card => {
-  const match = card.innerText.toLowerCase().includes(query);
-  card.style.display = match ? '' : 'none';
-  if (match) found = true;
- });
- message.textContent = found ? 'Matching sections are displayed above.' : 'No matching section found. Try another search.';
- document.getElementById('opportunities').scrollIntoView();
-}
-function openModal(type) {
- const modal = document.getElementById('modal');
- const title = document.getElementById('modalTitle');
- const fields = document.getElementById('formFields');
- const notice = document.getElementById('modalNotice');
- const button = document.getElementById('submitButton');
- fields.innerHTML = '';
- notice.textContent = '';
 
- if (type === 'register') {
-  title.textContent = 'Join HOPEBRIDGEWORLD';
-  button.textContent = 'Register';
-  fields.innerHTML =
-   '<input name="name" placeholder="Full name" required>' +
-   '<input name="email" type="email" placeholder="Email address" required>' +
-   '<input name="password" type="password" placeholder="Create password" required minlength="8">';
-  notice.textContent = 'Registration is a demonstration interface. Secure account services are not connected yet.';
- } else if (type === 'login') {
-  title.textContent = 'Welcome Back';
-  button.textContent = 'Login';
-  fields.innerHTML =
-   '<input name="email" type="email" placeholder="Email address" required>' +
-   '<input name="password" type="password" placeholder="Password" required>';
-  notice.textContent = 'Login services will be connected during backend development.';
- } else {
-  title.textContent = 'Contact HOPEBRIDGEWORLD';
-  button.textContent = 'Send Message';
-  fields.innerHTML =
-   '<input name="name" placeholder="Your name" required>' +
-   '<input name="email" type="email" placeholder="Your email" required>' +
-   '<textarea name="message" placeholder="Your message" rows="4" required></textarea>';
-  notice.textContent = 'Contact submission is a demonstration until email services are connected.';
- }
- modal.style.display = 'flex';
+function filterCards(inputId,listId) {
+  const query=document.getElementById(inputId).value.toLowerCase();
+  const cards=document.querySelectorAll('#'+listId+' .searchable');
+  cards.forEach(card=>{
+    card.style.display=card.innerText.toLowerCase().includes(query)?'block':'none';
+  });
 }
-function closeModal() {
- document.getElementById('modal').style.display = 'none';
-}
-function outsideClose(event) {
- if (event.target.id === 'modal') closeModal();
-}
-function submitForm(event) {
- event.preventDefault();
- const type = document.getElementById('modalTitle').textContent;
- alert('Thank you! This is currently a demonstration. Real ' + type + ' services will be connected when we build the backend.');
- closeModal();
+
+function sendMessage(event) {
+  event.preventDefault();
+  const name=document.getElementById('contactName').value;
+  const email=document.getElementById('contactEmail').value;
+  const subject=document.getElementById('contactSubject').value;
+  const message=document.getElementById('contactMessage').value;
+  const body='Name: '+name+'\nEmail: '+email+'\n\n'+message;
+  document.getElementById('formResult').innerText='Opening your email application...';
+  window.location.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 </script>
+
 </body>
 </html>
