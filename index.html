@@ -1,163 +1,241 @@
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HOPEBRIDGEWORLD</title>
+<meta name="description" content="HOPEBRIDGEWORLD connects people worldwide with jobs, skills, business and opportunities.">
+<title>HOPEBRIDGEWORLD | Connecting People</title>
+
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 body {
   font-family: Arial, sans-serif;
-  background: #07172e;
-  color: white;
+  background: #f7f8fc;
+  color: #17233d;
   line-height: 1.6;
 }
+
 header {
-  padding: 22px 15px;
-  text-align: center;
-  background: #0b2040;
-  border-bottom: 2px solid #d5ad55;
+  background: #071a35;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
+
 .logo {
-  color: #e6bd66;
-  font-size: 30px;
+  font-size: 23px;
   font-weight: bold;
+  color: #f2c14e;
 }
-nav {
-  margin-top: 15px;
-}
+
 nav a {
   color: white;
   text-decoration: none;
-  margin: 8px;
+  margin: 0 9px;
   font-size: 14px;
 }
+
 .hero {
+  background: linear-gradient(135deg, #071a35, #123d70);
+  color: white;
   text-align: center;
   padding: 85px 20px;
 }
+
 .hero h1 {
-  color: #e6bd66;
-  font-size: 38px;
+  font-size: 42px;
   margin-bottom: 15px;
 }
+
+.hero h1 span {
+  color: #f2c14e;
+}
+
 .hero p {
   font-size: 18px;
   max-width: 650px;
-  margin: auto;
+  margin: 0 auto 28px;
 }
+
 .btn {
   display: inline-block;
-  margin-top: 25px;
-  padding: 13px 27px;
-  background: #d5ad55;
-  color: #07172e;
+  background: #f2c14e;
+  color: #071a35;
+  padding: 13px 25px;
   text-decoration: none;
   font-weight: bold;
-  border-radius: 5px;
+  border-radius: 6px;
+  margin: 6px;
 }
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #f2c14e;
+  color: white;
+}
+
 section {
-  padding: 45px 20px;
+  padding: 55px 7%;
   text-align: center;
 }
-section h2 {
-  color: #e6bd66;
-  margin-bottom: 20px;
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 12px;
+  color: #071a35;
 }
-.features {
+
+.intro {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: #596579;
+}
+
+.grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
-  max-width: 1000px;
-  margin: auto;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
 }
-.feature {
-  background: #10294c;
-  padding: 25px;
-  border-radius: 10px;
-  border: 1px solid #d5ad55;
+
+.card {
+  background: white;
+  padding: 28px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.07);
 }
-.feature h3 {
-  color: #e6bd66;
+
+.card h3 {
+  color: #0b315c;
   margin-bottom: 10px;
 }
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #0b2040;
-  border-top: 1px solid #d5ad55;
+
+.card p {
+  color: #667085;
   font-size: 14px;
+}
+
+.icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.about {
+  background: #eaf0f8;
+}
+
+footer {
+  background: #071a35;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+footer span {
+  color: #f2c14e;
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">HOPEBRIDGEWORLD</div>
   <nav>
     <a href="#home">Home</a>
-    <a href="#about">About</a>
     <a href="#opportunities">Opportunities</a>
+    <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<div class="hero" id="home">
-  <h1>Welcome to HOPEBRIDGE</h1>
+<main>
+<section class="hero" id="home">
+  <h1>Welcome to <span>HOPEBRIDGEWORLD</span></h1>
   <p>Connecting People. Creating Opportunities. Changing Lives.</p>
-  <a class="btn" href="#opportunities">Explore Opportunities</a>
-</div>
-
-<section id="about">
-  <h2>About HOPEBRIDGEWORLD</h2>
-  <p>HOPEBRIDGEWORLD is a worldwide platform designed to connect people, businesses and opportunities. Our mission is to help people discover possibilities and build a better future together.</p>
+  <p>A worldwide platform where people connect, discover opportunities, develop skills and build a better future.</p>
+  <a href="#opportunities" class="btn">Explore Opportunities</a>
+  <a href="#contact" class="btn btn-outline">Join Our Community</a>
 </section>
 
 <section id="opportunities">
-  <h2>Explore Our Platform</h2>
-  <div class="features">
-    <div class="feature">
+  <h2 class="section-title">Discover Opportunities</h2>
+  <p class="intro">Everything you need to grow, connect and move forward in one place.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">💼</div>
       <h3>Jobs & Careers</h3>
-      <p>Discover employment opportunities around the world.</p>
+      <p>Discover job opportunities and connect with employers worldwide.</p>
     </div>
-    <div class="feature">
+
+    <div class="card">
+      <div class="icon">🛍️</div>
       <h3>Marketplace</h3>
-      <p>Connect buyers and sellers and discover products.</p>
+      <p>Discover products, promote services and connect with buyers and sellers.</p>
     </div>
-    <div class="feature">
+
+    <div class="card">
+      <div class="icon">🎓</div>
       <h3>Skills & Learning</h3>
-      <p>Learn new skills and develop your potential.</p>
+      <p>Learn new skills, develop your talents and improve your future.</p>
     </div>
-    <div class="feature">
+
+    <div class="card">
+      <div class="icon">🚀</div>
       <h3>Business Opportunities</h3>
-      <p>Discover business ideas and connect with entrepreneurs.</p>
+      <p>Discover business connections, ideas and growth opportunities.</p>
     </div>
-    <div class="feature">
+
+    <div class="card">
+      <div class="icon">🤝</div>
       <h3>Community Support</h3>
-      <p>Build relationships and support people worldwide.</p>
+      <p>Connect with people, share ideas and support one another.</p>
     </div>
-    <div class="feature">
-      <h3>Connections</h3>
-      <p>Meet people and create meaningful connections.</p>
+
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>Global Connections</h3>
+      <p>Build meaningful connections with people around the world.</p>
     </div>
+
   </div>
 </section>
 
-<section id="contact">
-  <h2>Our Vision</h2>
-  <p>A world where everyone has access to opportunities, connections and hope.</p>
+<section class="about" id="about">
+  <h2 class="section-title">About HOPEBRIDGEWORLD</h2>
+  <p class="intro">
+    We believe everyone deserves access to opportunities.
+    HOPEBRIDGEWORLD aims to bring people, businesses and communities
+    together through one global platform.
+  </p>
+  <h3>One World. Endless Possibilities.</h3>
 </section>
 
+<section id="contact">
+  <h2 class="section-title">Your Future Starts Here</h2>
+  <p class="intro">Be part of a growing global community built around opportunity and connection.</p>
+  <a href="mailto:hello@hopebridgeworld.com" class="btn">Contact Us</a>
+</section>
+</main>
+
 <footer>
-  <p>© 2026 HOPEBRIDGEWORLD. All Rights Reserved.</p>
+  <p>© 2026 <span>HOPEBRIDGEWORLD</span>. All Rights Reserved.</p>
   <p>Connecting People. Creating Opportunities. Changing Lives.</p>
 </footer>
 
 </body>
 </html>
-
