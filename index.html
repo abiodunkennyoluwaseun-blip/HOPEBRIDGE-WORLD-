@@ -5,199 +5,257 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HOPEBRIDGEWORLD | Connecting People</title>
-<meta name="description" content="HOPEBRIDGEWORLD connects people worldwide through jobs, marketplace, skills, business opportunities and community support.">
 <style>
-:root{
---navy:#071a36;
---gold:#e5b94f;
---light:#f4f6fa;
---white:#fff;
---text:#17243a;
-}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text)}
-header{background:var(--navy);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:22px;font-weight:bold;color:var(--gold)}
-.logo span{color:white}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--gold)}
-.hero{background:linear-gradient(135deg,#071a36,#123967);color:white;text-align:center;padding:65px 18px}
-.hero h1{font-size:36px;margin:10px 0;color:var(--gold)}
-.hero p{font-size:17px;line-height:1.7;max-width:650px;margin:15px auto}
-.btn{display:inline-block;background:var(--gold);color:#071a36;padding:13px 23px;border-radius:6px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;margin:7px}
-.btn.secondary{background:transparent;border:1px solid var(--gold);color:white}
-.bridge{text-align:center;padding:28px 10px;background:#fff}
-.bridge svg{max-width:550px;width:95%;height:auto}
-.bridge p{color:#52627a;font-weight:bold}
-section{padding:45px 6%;scroll-margin-top:15px}
-.section-title{text-align:center;color:var(--navy);font-size:27px;margin-bottom:10px}
-.subtitle{text-align:center;color:#64748b;margin:0 auto 30px;max-width:650px;line-height:1.6}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1100px;margin:auto}
-.card{background:white;padding:23px;border-radius:12px;box-shadow:0 3px 15px #10213a12;border-bottom:3px solid var(--gold)}
-.card h3{color:var(--navy);margin-top:8px}
-.card p{color:#64748b;line-height:1.6;font-size:14px}
-.card a{color:#a77b16;font-weight:bold;text-decoration:none}
-.symbol{font-size:30px}
-.dark{background:var(--navy);color:white}
-.dark .section-title{color:var(--gold)}
-.dark .subtitle{color:#d0d9e8}
-.join{text-align:center;background:#e9edf5;padding:45px 15px}
-.join h2{color:var(--navy)}
-.form-box{max-width:520px;margin:20px auto;background:white;padding:22px;border-radius:12px}
-input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd3df;border-radius:6px;font-size:15px}
-textarea{min-height:100px}
-.form-box button{width:100%}
-footer{background:#041126;color:#dce4f0;padding:35px 7%;text-align:center}
-footer strong{color:var(--gold)}
-footer a{color:var(--gold);text-decoration:none;margin:8px}
-@media(max-width:600px){
-header{justify-content:center}
-nav{justify-content:center;gap:11px}
-.hero h1{font-size:29px}
-section{padding:35px 5%}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#07172e;color:white;line-height:1.6}
+header{background:#061126;padding:18px 5%;border-bottom:2px solid #d6ae48}
+.brand{font-size:23px;font-weight:bold;color:#e4bd55}
+nav{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+nav button,.btn{background:#d6ae48;color:#07172e;border:0;padding:10px 14px;border-radius:5px;font-weight:bold;cursor:pointer}
+nav button:hover,.btn:hover{background:white}
+main{padding:30px 5%;max-width:1100px;margin:auto}
+section.page{display:none}
+section.page.active{display:block}
+.hero{text-align:center;padding:45px 12px}
+h1{font-size:35px;color:#e4bd55;line-height:1.2;margin-bottom:15px}
+h2{color:#e4bd55;margin-bottom:15px}
+h3{color:#e4bd55}
+p{margin:10px 0}
+.gold{color:#e4bd55}
+.network{max-width:650px;width:100%;margin:25px auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
+.card{background:#102744;border:1px solid #b48d36;border-radius:10px;padding:20px}
+.card h3{margin-bottom:8px}
+.card button{margin-top:12px}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:5px;border:1px solid #c6a34c;background:#fff;color:#111}
+form{max-width:550px;margin-top:20px}
+footer{text-align:center;background:#061126;padding:25px;border-top:2px solid #d6ae48;margin-top:40px}
+.small{font-size:13px;color:#c5cbd5}
+.listing{background:#102744;padding:15px;border-radius:7px;margin:12px 0}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">HOPEBRIDGE<span>WORLD</span></div>
+<div class="brand">HOPEBRIDGEWORLD 🌍</div>
 <nav>
-<a href="#home">Home</a>
-<a href="#jobs">Jobs</a>
-<a href="#marketplace">Marketplace</a>
-<a href="#skills">Skills</a>
-<a href="#business">Business</a>
-<a href="#community">Community</a>
-<a href="#join">Join Us</a>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('jobs')">Jobs</button>
+<button onclick="showPage('market')">Marketplace</button>
+<button onclick="showPage('skills')">Skills</button>
+<button onclick="showPage('business')">Business</button>
+<button onclick="showPage('community')">Community</button>
+<button onclick="showPage('about')">About</button>
+<button onclick="showPage('contact')">Contact</button>
 </nav>
 </header>
 
 <main>
-<div class="hero" id="home">
-<h1>HOPEBRIDGEWORLD</h1>
-<h2>Connecting People. Creating Opportunities. Changing Lives.</h2>
-<p>A worldwide platform bringing people, businesses and opportunities together. Discover jobs, trade products, learn skills and build meaningful connections.</p>
-<a class="btn" href="#join">Join Our Platform</a>
-<a class="btn secondary" href="#about">Discover More</a>
-</div>
 
-<div class="bridge">
-<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
-<path d="M40 90 Q150 10 300 90 T560 90" fill="none" stroke="#e5b94f" stroke-width="3"/>
-<path d="M40 90 Q150 170 300 90 T560 90" fill="none" stroke="#e5b94f" stroke-width="2"/>
-<g fill="#e5b94f">
-<circle cx="40" cy="90" r="7"/>
-<circle cx="150" cy="49" r="6"/>
-<circle cx="300" cy="90" r="9"/>
-<circle cx="450" cy="49" r="6"/>
-<circle cx="560" cy="90" r="7"/>
+<section id="home" class="page active">
+<div class="hero">
+<h1>Connecting People.<br>Creating Opportunities.<br>Changing Lives.</h1>
+<p>One World. Endless Possibilities.</p>
+
+<svg class="network" viewBox="0 0 600 300">
+<g stroke="#d6ae48" stroke-width="2" fill="none">
+<path d="M300 145 L100 45 L35 130 L130 245 L300 145 L480 40 L565 135 L470 250 L300 145"/>
+<path d="M100 45 L480 40 M35 130 L565 135 M130 245 L470 250"/>
+<path d="M100 45 L130 245 M480 40 L470 250"/>
 </g>
-<text x="300" y="83" text-anchor="middle" fill="#071a36" font-size="18" font-weight="bold">HOPEBRIDGE</text>
-<text x="300" y="105" text-anchor="middle" fill="#071a36" font-size="13">WORLD</text>
+<g fill="#d6ae48">
+<circle cx="100" cy="45" r="6"/>
+<circle cx="35" cy="130" r="6"/>
+<circle cx="130" cy="245" r="6"/>
+<circle cx="480" cy="40" r="6"/>
+<circle cx="565" cy="135" r="6"/>
+<circle cx="470" cy="250" r="6"/>
+</g>
+<circle cx="300" cy="145" r="67" fill="#d6ae48"/>
+<text x="300" y="139" fill="#07172e" font-size="13" text-anchor="middle" font-weight="bold">HOPEBRIDGE</text>
+<text x="300" y="157" fill="#07172e" font-size="13" text-anchor="middle" font-weight="bold">WORLD</text>
 </svg>
-<p>Connecting people and opportunities across the world.</p>
+
+<p>Bringing the world together through jobs, business, skills, opportunities and community.</p>
+<button class="btn" onclick="showPage('jobs')">Explore Opportunities</button>
 </div>
 
-<section id="about">
-<h2 class="section-title">Welcome to HOPEBRIDGEWORLD</h2>
-<p class="subtitle">One platform. Many opportunities. A world connected by hope, possibilities and progress.</p>
-</section>
-
-<section id="jobs">
-<h2 class="section-title">Jobs & Opportunities</h2>
-<p class="subtitle">Discover employment opportunities and connect with people looking for talent.</p>
+<h2>Explore HOPEBRIDGEWORLD</h2>
 <div class="cards">
-<div class="card"><div class="symbol">💼</div><h3>Find Jobs</h3><p>Explore employment opportunities from businesses and employers.</p><a href="#join">Get started →</a></div>
-<div class="card"><div class="symbol">🌍</div><h3>Worldwide Opportunities</h3><p>Discover opportunities from different countries and industries.</p><a href="#join">Explore →</a></div>
-<div class="card"><div class="symbol">🤝</div><h3>Recruitment</h3><p>Employers can connect with people who have the right skills.</p><a href="#join">Connect →</a></div>
+<div class="card"><h3>Jobs</h3><p>Discover employment opportunities around the world.</p><button class="btn" onclick="showPage('jobs')">Explore Jobs</button></div>
+<div class="card"><h3>Marketplace</h3><p>Discover products and services.</p><button class="btn" onclick="showPage('market')">Visit Marketplace</button></div>
+<div class="card"><h3>Skills & Learning</h3><p>Learn, develop and improve your skills.</p><button class="btn" onclick="showPage('skills')">Start Learning</button></div>
+<div class="card"><h3>Business</h3><p>Discover business opportunities and connections.</p><button class="btn" onclick="showPage('business')">Explore Business</button></div>
+<div class="card"><h3>Community</h3><p>Connect with people across the world.</p><button class="btn" onclick="showPage('community')">Join Community</button></div>
 </div>
 </section>
 
-<section id="marketplace" class="dark">
-<h2 class="section-title">Global Marketplace</h2>
-<p class="subtitle">Buy, sell and discover products and services while connecting with customers and businesses.</p>
-<div class="cards">
-<div class="card"><div class="symbol">🛍️</div><h3>Buy Products</h3><p>Discover products offered by sellers and businesses.</p><a href="#join">Explore marketplace →</a></div>
-<div class="card"><div class="symbol">🏪</div><h3>Sell Products</h3><p>Give your products visibility and reach potential customers.</p><a href="#join">Become a seller →</a></div>
-<div class="card"><div class="symbol">🚀</div><h3>Services</h3><p>Promote your services and connect with people who need them.</p><a href="#join">Get started →</a></div>
+<section id="jobs" class="page">
+<h1>Global Jobs</h1>
+<p>Find employment opportunities and connect with employers worldwide.</p>
+<div class="card">
+<h3>Job Search</h3>
+<input id="jobSearch" placeholder="Search job title or location">
+<button class="btn" onclick="searchListings('jobSearch','jobListings')">Search Jobs</button>
 </div>
-</section>
-
-<section id="skills">
-<h2 class="section-title">Skills & Learning</h2>
-<p class="subtitle">Learn, improve your abilities and prepare for new opportunities.</p>
-<div class="cards">
-<div class="card"><div class="symbol">📚</div><h3>Learn New Skills</h3><p>Explore educational resources and practical learning opportunities.</p></div>
-<div class="card"><div class="symbol">💻</div><h3>Digital Skills</h3><p>Discover technology, online work and digital development.</p></div>
-<div class="card"><div class="symbol">🎓</div><h3>Share Knowledge</h3><p>Teach others and share your knowledge with the community.</p></div>
+<div id="jobListings">
+<div class="listing"><h3>Welcome Employers</h3><p>Job opportunities will appear here when published.</p></div>
 </div>
-</section>
-
-<section id="business" class="dark">
-<h2 class="section-title">Business Opportunities</h2>
-<p class="subtitle">A place for businesses, entrepreneurs and organisations to grow and connect.</p>
-<div class="cards">
-<div class="card"><div class="symbol">📢</div><h3>Business Advertising</h3><p>Promote your business to a wider audience through advertising packages.</p></div>
-<div class="card"><div class="symbol">📈</div><h3>Grow Your Business</h3><p>Discover new customers, partners and business opportunities.</p></div>
-<div class="card"><div class="symbol">🌐</div><h3>Business Connections</h3><p>Build relationships with businesses and entrepreneurs worldwide.</p></div>
-</div>
-</section>
-
-<section id="community">
-<h2 class="section-title">Community & Support</h2>
-<p class="subtitle">A place where people can connect, share ideas and support one another.</p>
-<div class="cards">
-<div class="card"><div class="symbol">❤️</div><h3>Community Support</h3><p>Connect with people and discover ways to support communities.</p></div>
-<div class="card"><div class="symbol">👥</div><h3>Connections</h3><p>Meet people, exchange ideas and build meaningful relationships.</p></div>
-<div class="card"><div class="symbol">💡</div><h3>Share Ideas</h3><p>Bring your ideas and experiences to a worldwide community.</p></div>
-</div>
-</section>
-
-<div class="join" id="join">
-<h2>Become Part of HOPEBRIDGEWORLD</h2>
-<p>Join a growing vision connecting people and opportunities worldwide.</p>
-<div class="form-box">
-<h3>Create Your Interest</h3>
-<form id="joinForm">
-<input type="text" id="name" placeholder="Your full name" required>
-<input type="email" id="email" placeholder="Your email address" required>
-<select id="interest" required>
-<option value="">I want to...</option>
-<option>Find a job</option>
-<option>Sell products</option>
-<option>Learn skills</option>
-<option>Advertise my business</option>
-<option>Join the community</option>
-</select>
-<button class="btn" type="submit">Submit Interest</button>
+<h2>Employers</h2>
+<form onsubmit="submitListing(event,'jobListings','Job')">
+<input placeholder="Job title" required>
+<input placeholder="Company name" required>
+<input placeholder="Location" required>
+<textarea placeholder="Job description" required></textarea>
+<button class="btn">Submit Job</button>
 </form>
-<p id="message"></p>
+</section>
+
+<section id="market" class="page">
+<h1>Global Marketplace</h1>
+<p>Buy, sell and discover products and services.</p>
+<input id="marketSearch" placeholder="Search products or services">
+<button class="btn" onclick="searchListings('marketSearch','marketListings')">Search Marketplace</button>
+<div id="marketListings">
+<div class="listing"><h3>Marketplace</h3><p>Products and services will appear here when published.</p></div>
 </div>
+<h2>Advertise Your Product</h2>
+<form onsubmit="submitListing(event,'marketListings','Product')">
+<input placeholder="Product or service name" required>
+<input placeholder="Seller name" required>
+<input placeholder="Price" required>
+<textarea placeholder="Product description" required></textarea>
+<button class="btn">Submit Product</button>
+</form>
+</section>
+
+<section id="skills" class="page">
+<h1>Skills & Learning</h1>
+<p>Knowledge creates opportunities. Learn and share your skills.</p>
+<div class="cards">
+<div class="card"><h3>Technology</h3><p>Digital skills, programming and technology.</p></div>
+<div class="card"><h3>Business Skills</h3><p>Entrepreneurship and business development.</p></div>
+<div class="card"><h3>Professional Skills</h3><p>Improve your career and professional abilities.</p></div>
+<div class="card"><h3>Creative Skills</h3><p>Design, art and creative development.</p></div>
 </div>
+<h2>Share a Learning Opportunity</h2>
+<form onsubmit="submitListing(event,'skillListings','Course')">
+<input placeholder="Course or skill title" required>
+<input placeholder="Instructor or organisation" required>
+<textarea placeholder="Describe what people will learn" required></textarea>
+<button class="btn">Submit Learning Opportunity</button>
+</form>
+<div id="skillListings"></div>
+</section>
+
+<section id="business" class="page">
+<h1>Business Opportunities</h1>
+<p>Connect businesses, entrepreneurs, investors and customers worldwide.</p>
+<div class="cards">
+<div class="card"><h3>Business Connections</h3><p>Meet people and organisations with shared goals.</p></div>
+<div class="card"><h3>Promote Your Business</h3><p>Advertise your products and services.</p></div>
+<div class="card"><h3>Partnerships</h3><p>Discover opportunities to work together.</p></div>
+</div>
+<h2>Submit a Business Opportunity</h2>
+<form onsubmit="submitListing(event,'businessListings','Business')">
+<input placeholder="Business name" required>
+<input placeholder="Contact details" required>
+<textarea placeholder="Describe your business opportunity" required></textarea>
+<button class="btn">Submit Opportunity</button>
+</form>
+<div id="businessListings"></div>
+</section>
+
+<section id="community" class="page">
+<h1>Global Community</h1>
+<p>A place to connect, share ideas and support one another.</p>
+<div class="cards">
+<div class="card"><h3>Connect</h3><p>Build meaningful connections across countries.</p></div>
+<div class="card"><h3>Share Ideas</h3><p>Exchange knowledge and experiences.</p></div>
+<div class="card"><h3>Support</h3><p>Discover ways to help communities and individuals.</p></div>
+</div>
+<h2>Share With the Community</h2>
+<form onsubmit="submitListing(event,'communityListings','Community Post')">
+<input placeholder="Your topic" required>
+<textarea placeholder="Write your message" required></textarea>
+<button class="btn">Submit Post</button>
+</form>
+<div id="communityListings"></div>
+</section>
+
+<section id="about" class="page">
+<h1>About HOPEBRIDGEWORLD</h1>
+<p>HOPEBRIDGEWORLD is a worldwide platform designed to connect people and create opportunities.</p>
+<h2>Our Mission</h2>
+<p>To bring people together and make opportunities more accessible through technology.</p>
+<h2>Our Vision</h2>
+<p>A connected world where everyone has the opportunity to learn, grow, work and succeed.</p>
+<h2>Our Values</h2>
+<p>Unity • Opportunity • Innovation • Community • Growth</p>
+</section>
+
+<section id="contact" class="page">
+<h1>Contact Us</h1>
+<p>Have a question, suggestion or partnership proposal? Reach out to HOPEBRIDGEWORLD.</p>
+<form onsubmit="event.preventDefault();alert('Thank you! Contact form connection will be activated in the next development stage.')">
+<input placeholder="Your name" required>
+<input type="email" placeholder="Your email address" required>
+<textarea placeholder="Your message" required></textarea>
+<button class="btn">Send Message</button>
+</form>
+</section>
+
 </main>
 
 <footer>
-<h2><strong>HOPEBRIDGEWORLD</strong></h2>
+<div class="brand">HOPEBRIDGEWORLD</div>
 <p>Connecting People. Creating Opportunities. Changing Lives.</p>
-<p>Building bridges across nations and communities.</p>
-<div>
-<a href="#home">Home</a>
-<a href="#jobs">Jobs</a>
-<a href="#marketplace">Marketplace</a>
-<a href="#business">Business</a>
-<a href="#community">Community</a>
-</div>
-<p>© 2026 HOPEBRIDGEWORLD. All rights reserved.</p>
+<p class="small">A world of opportunities, connected.</p>
+<p class="small">© 2026 HOPEBRIDGEWORLD. All rights reserved.</p>
 </footer>
 
 <script>
-document.getElementById("joinForm").addEventListener("submit",function(e){
-e.preventDefault();
-document.getElementById("message").textContent=
-"Thank you for your interest in HOPEBRIDGEWORLD! Online registration is coming soon.";
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+const page=document.getElementById(id);
+if(page) page.classList.add('active');
+window.scrollTo(0,0);
+}
+
+function submitListing(event,target,type){
+event.preventDefault();
+const form=event.target;
+const values=Array.from(form.querySelectorAll('input,textarea')).map(x=>x.value.trim());
+const listing=document.createElement('div');
+listing.className='listing';
+const title=document.createElement('h3');
+title.textContent=values[0] || type;
+listing.appendChild(title);
+values.slice(1).forEach(value=>{
+const p=document.createElement('p');
+p.textContent=value;
+listing.appendChild(p);
 });
+const label=document.createElement('p');
+label.className='small';
+label.textContent='Sample local submission — not yet published to a shared database.';
+listing.appendChild(label);
+document.getElementById(target).prepend(listing);
+form.reset();
+alert('Your submission has been added to this page preview.');
+}
+
+function searchListings(inputId,targetId){
+const term=document.getElementById(inputId).value.toLowerCase();
+const items=document.getElementById(targetId).children;
+let found=0;
+Array.from(items).forEach(item=>{
+const match=item.textContent.toLowerCase().includes(term);
+item.style.display=match?'block':'none';
+if(match) found++;
+});
+if(!found) alert('No matching listings found.');
+}
 </script>
 </body>
 </html>
